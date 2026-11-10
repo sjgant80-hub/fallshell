@@ -1,7 +1,7 @@
 {
-  "name": "FallShell · AI-Native Solutions estate portal",
+  "name": "FallShell",
   "short_name": "FallShell",
-  "description": "Sovereign PWA portal for the AI-Native Solutions estate. One shell for every tool.",
+  "description": "One installable page that opens your web tools inside itself: one list, one search, one window.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

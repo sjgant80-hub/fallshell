@@ -1,0 +1,8 @@
+[
+  {
+    "file": "foldkit.js",
+    "mutation": "< → <=",
+    "snippet": "for (let i = 0; i < SPINE.length; i++) {",
+    "reason": "Equivalent mutant in unfoldState, proven by reading: with i <= SPINE.length the loop runs once more with i = 7, where SPINE[7] is undefined, so n % SPINE[7] is NaN, NaN === 0 is false, the while body never runs and nothing is written or returned differently, for every input. No test can tell the two apart. foldkit.js is vendored byte for byte from sjgant80-hub/foldkit (its header forbids editing a copy), so the loop cannot be rewritten here; the fix belongs in the canonical file."
+  }
+]

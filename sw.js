@@ -1,6 +1,11 @@
-// FallShell service worker · offline shell only (not iframed tools)
-const CACHE = 'fallshell-v1';
-const SHELL = ['./', './index.html', './foldkit.js', './manifest.webmanifest'];
+// FallShell service worker: keeps the shell's own files so it opens offline. Network first, so an update is never
+// hidden behind an old copy (and an old cached module can never run beside a new page); the cache answers only when
+// the network cannot. Requests outside the shell's own folder (the tools' pages, fonts, the helpers) pass untouched.
+const CACHE = 'fallshell-v2';
+const SHELL = [
+  './', './index.html', './manifest.webmanifest', './foldkit.js',
+  './src/shell.mjs', './src/shellcase.mjs', './data/basis.json', './receipts/gate.json',
+];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -13,20 +18,16 @@ self.addEventListener('activate', (e) => {
 });
 
 self.addEventListener('fetch', (e) => {
-  const url = new URL(e.request.url);
-  // Only cache the shell origin. Iframed tool requests pass through untouched.
-  if (url.origin !== self.location.origin) return;
   if (e.request.method !== 'GET') return;
+  if (!e.request.url.startsWith(self.registration.scope)) return;
   e.respondWith(
-    caches.match(e.request).then((cached) => {
-      if (cached) return cached;
-      return fetch(e.request).then((res) => {
-        if (res && res.status === 200 && res.type === 'basic') {
-          const clone = res.clone();
-          caches.open(CACHE).then((c) => c.put(e.request, clone));
-        }
-        return res;
-      }).catch(() => cached);
-    })
+    fetch(e.request).then((res) => {
+      if (res && res.status === 200 && res.type === 'basic') {
+        const copy = res.clone();
+        caches.open(CACHE).then((c) => c.put(e.request, copy));
+      }
+      return res;
+    }).catch(() => caches.match(e.request, { ignoreSearch: true })
+      .then((hit) => hit || (e.request.mode === 'navigate' ? caches.match('./index.html') : Response.error())))
   );
 });

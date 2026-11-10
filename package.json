@@ -1,0 +1,13 @@
+{
+  "name": "fallshell",
+  "private": true,
+  "type": "module",
+  "description": "FallShell: one installable page that opens a team's web tools inside itself, with a reflection side panel. Static files, no server.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\"",
+    "page-check": "node tools/page-check.mjs",
+    "check-tools": "node tools/check-tools.mjs",
+    "receipt": "node tools/receipt.mjs --witness ../witness/witness.mjs --write"
+  }
+}

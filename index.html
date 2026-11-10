@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FallShell · AI-Native Solutions estate portal</title>
-<meta name="description" content="Sovereign PWA portal for the AI-Native Solutions estate. One shell for every tool. Nothing leaves this device except tool iframes.">
-<meta name="author" content="AI-Native Solutions">
+<title>FallShell · one window for your web tools</title>
+<meta name="description" content="FallShell is one installable web page that opens a team's web tools inside itself: one list, one search, one set of shortcuts, no server and no account. MIT, supplied by AI Native Solutions.">
+<meta name="author" content="AI Native Solutions">
 <meta name="theme-color" content="#1a1a1e">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231a1a1e'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='20' fill='%237a9c7e' text-anchor='middle'%3E%E2%97%88%3C/text%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.webmanifest">
@@ -13,28 +13,30 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--void:#1a1a1e;--deep:#212127;--surface:#2a2a30;--raised:#33333a;--line:rgba(232,228,219,0.08);--line2:rgba(232,228,219,0.16);--text:#e8e4db;--muted:#928d80;--dim:#6b6660;--sage:#7a9c7e;--sage-dim:rgba(122,156,126,0.14);--amber:#d4a052;--amber-dim:rgba(212,160,82,0.12);--coral:#d67a5a;--serif:'Cormorant Garamond','Iowan Old Style',Georgia,serif;--sans:'Inter',-apple-system,system-ui,sans-serif;--mono:'JetBrains Mono','IBM Plex Mono',monospace}
+:root{--void:#1a1a1e;--deep:#212127;--surface:#2a2a30;--raised:#33333a;--line:rgba(232,228,219,0.08);--line2:rgba(232,228,219,0.16);--text:#e8e4db;--muted:#928d80;--dim:#6b6660;--sage:#7a9c7e;--sage-dim:rgba(122,156,126,0.14);--amber:#d4a052;--amber-dim:rgba(212,160,82,0.12);--coral:#d67a5a;--serif:'Cormorant Garamond','Iowan Old Style',Georgia,serif;--sans:'Inter',-apple-system,system-ui,sans-serif;--mono:'JetBrains Mono','IBM Plex Mono',monospace;--lw:260px;--rw:320px}
 *{margin:0;padding:0;box-sizing:border-box}
-html,body{background:var(--void);color:var(--text);font-family:var(--sans);font-size:14.5px;line-height:1.55;-webkit-font-smoothing:antialiased;height:100vh;overflow:hidden}
-button{font-family:inherit;cursor:pointer;border:none;outline:none;background:none;color:inherit}
+[hidden]{display:none!important}
+html,body{background:var(--void);color:var(--text);font-family:var(--sans);font-size:14.5px;line-height:1.55;-webkit-font-smoothing:antialiased;height:100vh;height:100dvh;overflow:hidden}
+button{font-family:inherit;cursor:pointer;border:none;outline:none;background:none;color:inherit;font-size:inherit;text-align:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--sage);outline-offset:2px}
 input,textarea{font-family:inherit;background:transparent;color:var(--text);border:none;outline:none;width:100%}
+a{color:var(--sage)}
 h1,h2,h3{font-family:var(--serif);font-weight:400;color:var(--text);line-height:1.2}
-.app{display:grid;grid-template-rows:auto 1fr;height:100vh}
+.app{display:grid;grid-template-rows:auto 1fr;height:100vh;height:100dvh}
 .topbar{background:rgba(26,26,30,0.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:10px 18px;display:flex;justify-content:space-between;align-items:center;z-index:50;gap:14px}
-.brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:22px;color:var(--text)}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:22px;color:var(--text);white-space:nowrap}
 .brand .glyph{color:var(--sage);font-size:22px}
 .brand .co{color:var(--dim);font-family:var(--mono);font-size:9.5px;letter-spacing:0.16em;margin-left:6px;text-transform:uppercase}
 .claim{color:var(--muted);font-family:var(--mono);font-size:10px;letter-spacing:0.14em;text-transform:uppercase;flex:1;text-align:center}
 .claim em{color:var(--sage);font-style:normal}
 .topbar-actions{display:flex;gap:8px;align-items:center}
-.btn{background:transparent;color:var(--muted);border:1px solid var(--line2);padding:7px 14px;border-radius:8px;font-family:var(--mono);font-size:10px;letter-spacing:0.14em;text-transform:uppercase;transition:all .15s}
+.btn{background:transparent;color:var(--muted);border:1px solid var(--line2);padding:7px 14px;border-radius:8px;font-family:var(--mono);font-size:10px;letter-spacing:0.14em;text-transform:uppercase;transition:all .15s;white-space:nowrap}
 .btn:hover{color:var(--text);border-color:var(--sage)}
 .btn.primary{background:var(--sage);color:var(--void);border-color:var(--sage);font-weight:600}
 .btn.primary:hover{background:#8db091}
-.body{display:grid;grid-template-columns:260px 1fr 320px;height:100%;min-height:0;overflow:hidden}
-.body.left-collapsed{grid-template-columns:0 1fr 320px}
-.body.right-collapsed{grid-template-columns:260px 1fr 0}
-.body.left-collapsed.right-collapsed{grid-template-columns:0 1fr 0}
+.body{display:grid;grid-template-columns:var(--lw) 1fr var(--rw);height:100%;min-height:0;overflow:hidden}
+.body.left-collapsed{--lw:0px}
+.body.right-collapsed{--rw:0px}
 aside{background:var(--deep);border-right:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column;min-height:0;transition:all .2s}
 aside.right{border-right:none;border-left:1px solid var(--line)}
 .body.left-collapsed aside.left,.body.right-collapsed aside.right{border:none}
@@ -44,23 +46,23 @@ aside.right{border-right:none;border-left:1px solid var(--line)}
 .search-wrap .kbd{position:absolute;right:20px;top:19px;font-family:var(--mono);font-size:9px;color:var(--dim);letter-spacing:0.1em;background:var(--void);padding:2px 6px;border-radius:4px;border:1px solid var(--line)}
 .search-wrap::before{content:'⌕';position:absolute;left:22px;top:17px;color:var(--muted);font-size:16px}
 .tools{flex:1;overflow-y:auto;padding:8px 6px 20px}
-.tools::-webkit-scrollbar,.foldkit-panel::-webkit-scrollbar,.iframe-wrap::-webkit-scrollbar,.history-list::-webkit-scrollbar{width:6px}
-.tools::-webkit-scrollbar-thumb,.foldkit-panel::-webkit-scrollbar-thumb,.history-list::-webkit-scrollbar-thumb{background:var(--surface);border-radius:3px}
+.tools::-webkit-scrollbar,.foldkit-panel::-webkit-scrollbar,.home::-webkit-scrollbar,.history-list::-webkit-scrollbar{width:6px}
+.tools::-webkit-scrollbar-thumb,.foldkit-panel::-webkit-scrollbar-thumb,.home::-webkit-scrollbar-thumb,.history-list::-webkit-scrollbar-thumb{background:var(--surface);border-radius:3px}
 .cat{margin-top:14px}
 .cat-title{color:var(--muted);font-family:var(--mono);font-size:9.5px;letter-spacing:0.16em;text-transform:uppercase;padding:6px 12px;display:flex;justify-content:space-between}
 .cat-title .count{color:var(--dim)}
-.tool{display:flex;flex-direction:column;padding:9px 12px;margin:1px 6px;border-radius:8px;cursor:pointer;transition:all .12s;position:relative;border-left:2px solid transparent}
+.tool{display:flex;flex-direction:column;width:calc(100% - 12px);padding:9px 12px;margin:1px 6px;border-radius:8px;cursor:pointer;transition:all .12s;position:relative;border-left:2px solid transparent}
 .tool:hover{background:var(--surface)}
 .tool.active{background:var(--sage-dim);border-left-color:var(--sage)}
 .tool-head{display:flex;justify-content:space-between;align-items:center;gap:6px}
 .tool-name{color:var(--text);font-size:13.5px;font-weight:500}
 .tool.active .tool-name{color:var(--sage)}
 .tool-num{font-family:var(--mono);font-size:9px;color:var(--dim);letter-spacing:0.05em}
-.tool-private{color:var(--amber);font-size:9px}
 .tool-desc{color:var(--muted);font-size:11.5px;margin-top:2px;line-height:1.4}
 .tool-empty{padding:14px;color:var(--muted);font-size:12px;font-style:italic;text-align:center}
 .iframe-wrap{background:var(--void);position:relative;display:flex;flex-direction:column;min-height:0;overflow:hidden}
-.iframe-head{padding:10px 16px;background:var(--deep);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:0.08em;min-height:42px}
+.frame-view{flex:1;display:flex;flex-direction:column;min-height:0}
+.iframe-head{padding:10px 16px;background:var(--deep);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:0.08em;min-height:42px;flex-wrap:wrap}
 .iframe-head .dot{width:8px;height:8px;border-radius:50%;background:var(--sage)}
 .iframe-head .url{color:var(--dim);font-size:10.5px;margin-left:auto;max-width:400px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .iframe-head .name{color:var(--text);font-family:var(--serif);font-size:16px;letter-spacing:0.01em}
@@ -68,27 +70,98 @@ aside.right{border-right:none;border-left:1px solid var(--line)}
 .iframe-head .open-external{color:var(--muted);text-decoration:none;font-size:10px;padding:4px 8px;border:1px solid var(--line2);border-radius:6px;transition:all .12s}
 .iframe-head .open-external:hover{color:var(--sage);border-color:var(--sage)}
 iframe{flex:1;width:100%;border:none;background:var(--void)}
-.welcome{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px;text-align:center;overflow-y:auto}
-.welcome h1{font-size:44px;margin-bottom:10px}
-.welcome h1 em{color:var(--sage);font-style:italic}
-.welcome .sub{color:var(--muted);font-family:var(--serif);font-size:19px;font-style:italic;max-width:560px;margin:0 auto 30px;line-height:1.5}
-.welcome-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;max-width:820px;width:100%;margin-top:8px}
-.welcome-card{background:var(--deep);border:1px solid var(--line);border-radius:12px;padding:16px 18px;cursor:pointer;transition:all .15s;text-align:left}
+/* ── home: the page that explains itself ── */
+.home{flex:1;overflow-y:auto;padding:44px 28px 70px;scroll-behavior:smooth}
+.doc{max-width:860px;margin:0 auto}
+.hero{text-align:center}
+.hero h1{font-size:44px;margin-bottom:10px}
+.hero h1 em{color:var(--sage);font-style:italic}
+.hero .sub{color:var(--muted);font-family:var(--serif);font-size:19px;font-style:italic;max-width:620px;margin:0 auto 18px;line-height:1.5}
+.facts{font-family:var(--mono);font-size:10.5px;letter-spacing:0.1em;color:var(--sage);text-transform:uppercase;min-height:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:22px 0 8px}
+.chips a{font-family:var(--mono);font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);text-decoration:none;border:1px solid var(--line2);border-radius:20px;padding:6px 12px;transition:all .15s}
+.chips a:hover{color:var(--sage);border-color:var(--sage)}
+.resume{margin:22px auto 0;max-width:560px;background:var(--sage-dim);border:1px solid var(--sage);border-radius:12px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px}
+.welcome-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;width:100%;margin-top:14px}
+.welcome-card{display:block;width:100%;background:var(--deep);border:1px solid var(--line);border-radius:12px;padding:16px 18px;cursor:pointer;transition:all .15s;text-align:left}
 .welcome-card:hover{border-color:var(--sage);transform:translateY(-1px)}
 .welcome-card .cn{color:var(--sage);font-family:var(--mono);font-size:9px;letter-spacing:0.16em;text-transform:uppercase;margin-bottom:6px}
 .welcome-card .nm{font-family:var(--serif);font-size:19px;color:var(--text)}
 .welcome-card .ds{color:var(--muted);font-size:11.5px;margin-top:4px;line-height:1.4}
-.welcome .kbd-hints{margin-top:36px;color:var(--dim);font-family:var(--mono);font-size:10.5px;letter-spacing:0.1em;display:flex;gap:20px;flex-wrap:wrap;justify-content:center}
-.welcome .kbd-hints kbd{background:var(--surface);padding:3px 7px;border-radius:4px;border:1px solid var(--line2);color:var(--muted);margin:0 3px}
-.foldkit-panel{overflow-y:auto;padding:0;display:flex;flex-direction:column;min-height:0}
+.welcome-card .cn,.welcome-card .nm,.welcome-card .ds{display:block}
+.kbd-hints{margin-top:26px;color:var(--dim);font-family:var(--mono);font-size:10.5px;letter-spacing:0.1em;display:flex;gap:20px;flex-wrap:wrap;justify-content:center}
+kbd{background:var(--surface);padding:2px 6px;border-radius:4px;border:1px solid var(--line2);color:var(--muted);font-family:var(--mono);font-size:0.86em;margin:0 2px}
+.sec{margin-top:64px;scroll-margin-top:16px}
+.eyebrow{color:var(--sage);font-family:var(--mono);font-size:10px;letter-spacing:0.18em;text-transform:uppercase;margin-bottom:8px}
+.sec h2{font-size:32px;margin-bottom:14px}
+.sec h3{font-size:21px;margin:28px 0 10px}
+.sec p{color:var(--text);margin-bottom:12px;max-width:72ch}
+.sec p.muted,.muted{color:var(--muted)}
+.sec ul,.sec ol{margin:0 0 14px 20px;max-width:72ch}
+.sec li{margin-bottom:8px}
+.sec li::marker{color:var(--sage)}
+.steps{list-style:none;margin-left:0!important;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:12px 14px 12px 50px;background:var(--deep);border:1px solid var(--line);border-radius:10px;margin-bottom:10px}
+.steps li::before{content:counter(s);position:absolute;left:14px;top:11px;width:24px;height:24px;border-radius:50%;background:var(--sage-dim);color:var(--sage);font-family:var(--mono);font-size:11px;display:flex;align-items:center;justify-content:center}
+.steps b{color:var(--text);font-weight:600}
+.diagrams{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:18px 0}
+.dg{background:var(--deep);border:1px solid var(--line);border-radius:12px;padding:14px 10px 8px}
+.dg h3{font-family:var(--mono);font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted);margin:0 6px 8px;font-weight:500}
+.dg svg{width:100%;height:auto;display:block}
+.dg rect{fill:var(--surface);stroke:var(--line2)}
+.dg .k rect{stroke:var(--sage);fill:var(--sage-dim)}
+.dg .t{fill:var(--text);font-family:var(--sans);font-size:13px;font-weight:500}
+.dg .s{fill:var(--muted);font-family:var(--mono);font-size:10px}
+.dg .n{fill:var(--sage);font-family:var(--mono);font-size:10px}
+.dg .ar{stroke:var(--sage);stroke-width:1.5;fill:none}
+.dg .ah{fill:var(--sage)}
+.trace{width:100%;border-collapse:collapse;font-size:13px;margin:6px 0 10px}
+.trace td{border-top:1px solid var(--line);padding:9px 8px;vertical-align:top}
+.trace td:first-child{color:var(--muted);width:42%}
+.trace code,.card code,.sec code{font-family:var(--mono);font-size:0.88em;color:var(--amber)}
+.trace .ok{color:var(--sage)}
+.trace .no{color:var(--coral)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:14px 0}
+.card{background:var(--deep);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.card h4{font-family:var(--mono);font-size:11px;letter-spacing:0.08em;color:var(--sage);margin-bottom:6px;font-weight:500;word-break:break-all}
+.card .role{font-family:var(--serif);font-size:20px;color:var(--text);margin-bottom:4px}
+.card p{font-size:13px;color:var(--muted);margin-bottom:6px}
+.card .gate{font-family:var(--mono);font-size:10.5px;color:var(--text);border-top:1px solid var(--line);padding-top:8px;margin-top:8px;line-height:1.5}
+.callout{background:var(--amber-dim);border:1px solid rgba(212,160,82,0.35);border-radius:10px;padding:12px 14px;margin:12px 0;font-size:13.5px}
+.case{background:var(--deep);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}
+.case-in{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:14px}
+.case-in label{font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:5px}
+.case-in input{background:var(--surface);border:1px solid var(--line2);border-radius:8px;padding:9px 10px;font-family:var(--mono);font-size:14px}
+.case-in input:focus{border-color:var(--sage)}
+.case-out{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.stat{background:var(--surface);border-radius:10px;padding:12px}
+.stat .l{font-size:11.5px;color:var(--muted);margin-bottom:4px}
+.stat .v{font-family:var(--mono);font-size:18px;color:var(--text)}
+.stat.big .v{color:var(--sage)}
+.warn{color:var(--coral)}
+.sources{font-size:12px;color:var(--muted);margin-top:12px}
+.sources li{margin-bottom:4px}
+details{background:var(--deep);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:8px}
+details summary{cursor:pointer;color:var(--text);font-weight:500}
+details summary .who{font-family:var(--mono);font-size:9.5px;letter-spacing:0.14em;text-transform:uppercase;color:var(--sage);margin-right:8px}
+details p{margin:10px 0 4px;color:var(--muted)}
+.paper{background:var(--deep);border:1px solid var(--line);border-radius:14px;padding:22px 24px}
+.paper h3:first-child{margin-top:0}
+.foot{margin-top:70px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;text-align:center;line-height:1.8}
+.foot .credit{color:var(--text);font-family:var(--serif);font-size:16px;font-style:italic}
+.boot-fail{margin:18px auto 0;max-width:560px}
+/* ── side panel ── */
+.foldkit-panel{overflow-y:auto;padding:0;display:flex;flex-direction:column;min-height:0;flex:1}
 .fk-tabs{display:flex;border-bottom:1px solid var(--line);background:var(--void)}
-.fk-tab{flex:1;padding:11px;font-family:var(--mono);font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);border-bottom:2px solid transparent;cursor:pointer}
+.fk-tab{flex:1;padding:11px;font-family:var(--mono);font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);border-bottom:2px solid transparent;cursor:pointer;text-align:center}
 .fk-tab.on{color:var(--sage);border-bottom-color:var(--sage)}
 .fk-view{padding:16px;display:none;flex:1;overflow-y:auto}
 .fk-view.on{display:block}
 .fk-view h3{font-family:var(--mono);font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;font-weight:500}
-.fk-view textarea{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:100px;resize:vertical;font-size:13px;line-height:1.55;margin-bottom:14px}
+.fk-view textarea{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:100px;resize:vertical;font-size:13px;line-height:1.55;margin-bottom:6px}
 .fk-view textarea:focus{border-color:var(--sage-dim)}
+.fk-hint{font-size:11px;color:var(--dim);margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.fk-status{font-family:var(--mono);font-size:10px;color:var(--sage);letter-spacing:0.08em;min-height:14px;margin-bottom:8px}
 .band-card{background:var(--deep);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
 .band-glyph{font-size:34px;color:var(--sage);margin-bottom:6px}
 .band-name{font-family:var(--serif);font-size:22px;color:var(--text);margin-bottom:4px;text-transform:capitalize}
@@ -100,17 +173,19 @@ iframe{flex:1;width:100%;border:none;background:var(--void)}
 .op-verb{font-family:var(--mono);font-size:10.5px;letter-spacing:0.14em;color:var(--amber);text-transform:uppercase}
 .op-arrow{margin-left:auto;font-family:var(--mono);font-size:10px;color:var(--muted)}
 .op-probe{color:var(--text);font-family:var(--serif);font-style:italic;font-size:14.5px;line-height:1.5}
+.fk-note{font-size:11px;color:var(--dim);line-height:1.5;margin-top:10px}
 .fs-card{background:var(--deep);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px}
 .fs-label{color:var(--muted);font-family:var(--mono);font-size:9.5px;letter-spacing:0.14em;text-transform:uppercase;margin-bottom:6px}
 .fs-value{font-family:var(--mono);font-size:14px;color:var(--sage);word-break:break-all;line-height:1.4}
 .fs-sig{font-family:var(--serif);font-size:18px;color:var(--amber)}
-.history-list{max-height:none}
-.history-item{padding:8px 12px;background:var(--surface);border-radius:8px;margin-bottom:6px;font-size:12px;cursor:pointer}
-.history-item:hover{background:var(--raised)}
+.history-item{padding:8px 12px;background:var(--surface);border-radius:8px;margin-bottom:6px;font-size:12px}
 .history-item .ts{font-family:var(--mono);font-size:9.5px;color:var(--dim);margin-bottom:3px;letter-spacing:0.08em}
 .history-item .txt{color:var(--text);max-height:36px;overflow:hidden}
 .history-item .b{color:var(--sage);font-family:var(--mono);font-size:9.5px;margin-top:3px;letter-spacing:0.1em;text-transform:uppercase}
 .empty{color:var(--dim);font-size:11.5px;text-align:center;padding:20px;font-style:italic}
+.row2{display:flex;gap:8px;margin-top:10px}
+.row2 .btn{flex:1}
+/* ── search modal + notices ── */
 .search-modal{position:fixed;inset:0;background:rgba(26,26,30,0.85);backdrop-filter:blur(8px);z-index:200;display:none;align-items:flex-start;justify-content:center;padding:80px 20px 20px}
 .search-modal.on{display:flex}
 .search-modal .box{background:var(--deep);border:1px solid var(--line2);border-radius:14px;width:100%;max-width:560px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.5)}
@@ -121,329 +196,747 @@ iframe{flex:1;width:100%;border:none;background:var(--void)}
 .search-modal .r .n{font-family:var(--serif);font-size:16px;color:var(--text)}
 .search-modal .r .c{font-family:var(--mono);font-size:9.5px;color:var(--sage);letter-spacing:0.14em;text-transform:uppercase;margin-right:8px}
 .search-modal .r .d{color:var(--muted);font-size:11.5px;margin-top:2px}
-.installed-hint{position:fixed;bottom:16px;left:16px;background:var(--deep);border:1px solid var(--sage);border-radius:10px;padding:10px 14px;font-family:var(--mono);font-size:10.5px;color:var(--sage);letter-spacing:0.1em;display:none;z-index:150}
-.installed-hint.on{display:block}
-@media (max-width:900px){.body{grid-template-columns:200px 1fr 0}.body.left-collapsed{grid-template-columns:0 1fr 0}.claim{display:none}.welcome-grid{grid-template-columns:1fr}}
+.notice{position:fixed;bottom:16px;left:16px;max-width:min(440px,calc(100vw - 32px));background:var(--deep);border:1px solid var(--sage);border-radius:10px;padding:10px 14px;font-size:12.5px;color:var(--text);z-index:150;box-shadow:0 10px 30px rgba(0,0,0,0.4)}
+.notice.warn{border-color:var(--coral)}
+.scrim{display:none}
+@media (max-width:1100px){:root{--lw:220px;--rw:280px}.claim{display:none}}
+@media (max-width:760px){
+  .topbar{padding:8px 12px;gap:8px}
+  .brand{font-size:19px}.brand .co{display:none}
+  .btn{padding:7px 10px}
+  .body,.body.left-collapsed,.body.right-collapsed{grid-template-columns:1fr}
+  aside{position:fixed;top:var(--tb,52px);bottom:0;width:min(86vw,330px);z-index:120;box-shadow:0 0 40px rgba(0,0,0,0.6)}
+  aside.left{left:0;transform:translateX(-105%)}
+  aside.right{right:0;transform:translateX(105%)}
+  .body.show-left aside.left,.body.show-right aside.right{transform:none}
+  .body.show-left .scrim,.body.show-right .scrim{display:block;position:fixed;inset:var(--tb,52px) 0 0 0;background:rgba(0,0,0,0.45);z-index:110}
+  .home{padding:28px 16px 60px}
+  .hero h1{font-size:34px}
+  .hero .sub{font-size:17px}
+  .sec h2{font-size:27px}
+  .welcome-grid{grid-template-columns:1fr}
+  .iframe-head .url{display:none}
+  .paper{padding:16px}
+}
 </style>
 </head>
 <body>
 <div class="app">
-  <div class="topbar">
-    <div class="brand"><span class="glyph">◈</span>FallShell<span class="co">AI-Native Solutions</span></div>
-    <div class="claim">sovereign · <em>nothing leaves this device</em> · except tool iframes</div>
+  <header class="topbar">
+    <button class="brand" id="homeBtn" type="button" title="Home: what FallShell is and how to use it"><span class="glyph">◈</span>FallShell<span class="co">AI Native Solutions</span></button>
+    <div class="claim">no account · no server · <em>what you type stays on this device</em></div>
     <div class="topbar-actions">
-      <button class="btn" id="toggleLeft" title="Ctrl+B">☰ tools</button>
-      <button class="btn" id="toggleRight" title="foldkit">◈ foldkit</button>
-      <button class="btn primary" id="installBtn" style="display:none">install PWA</button>
+      <button class="btn" id="toggleLeft" type="button" title="Show or hide the tool list (Ctrl+B)" aria-controls="toolsAside" aria-expanded="true">☰ tools</button>
+      <button class="btn" id="toggleRight" type="button" title="Show or hide the reflection panel" aria-controls="panelAside" aria-expanded="true">◈ panel</button>
+      <button class="btn primary" id="installBtn" type="button" hidden>install</button>
     </div>
-  </div>
+  </header>
   <div class="body" id="body">
-    <aside class="left">
+    <aside class="left" id="toolsAside" aria-label="Tools">
       <div class="search-wrap">
-        <input type="text" id="filterInput" placeholder="filter tools" autocomplete="off">
+        <input type="text" id="filterInput" placeholder="filter tools" autocomplete="off" aria-label="Filter the tool list">
         <span class="kbd">Ctrl K</span>
       </div>
-      <div class="tools" id="toolList"></div>
+      <nav class="tools" id="toolList" aria-label="Tool list"></nav>
     </aside>
-    <div class="iframe-wrap" id="iframeWrap">
-      <div class="welcome" id="welcome">
-        <h1>the <em>estate</em> in one shell</h1>
-        <div class="sub">every shipped AI-Native Solutions tool, iframed inside a single sovereign PWA. Nothing leaves your device except the tool pages themselves.</div>
-        <div class="welcome-grid" id="welcomeGrid"></div>
-        <div class="kbd-hints"><span><kbd>Ctrl</kbd><kbd>K</kbd> search</span><span><kbd>Ctrl</kbd><kbd>B</kbd> sidebar</span><span><kbd>Ctrl</kbd><kbd>1</kbd>–<kbd>9</kbd> quick jump</span></div>
+    <main class="iframe-wrap" id="iframeWrap">
+      <div class="home" id="home">
+        <div class="doc">
+
+          <section class="hero" id="what" aria-labelledby="what-h">
+            <div class="eyebrow">What it is</div>
+            <h1 id="what-h">one window for <em>every</em> web tool</h1>
+            <p class="sub">FallShell is one web page you install once. It opens a list of browser tools inside itself, with one search box, one set of shortcuts and one window, and keeps a small reflection panel at the side. It runs entirely in your browser: no account, no server, no tracking.</p>
+            <div class="facts" id="heroFacts" aria-live="polite"></div>
+            <nav class="chips" aria-label="On this page">
+              <a href="#start" data-go="start">Start here</a>
+              <a href="#how" data-go="how">How it works</a>
+              <a href="#blueprint" data-go="blueprint">Blueprint</a>
+              <a href="#adoption" data-go="adoption">Adoption</a>
+              <a href="#business" data-go="business">For business</a>
+              <a href="#faq" data-go="faq">Questions</a>
+              <a href="#paper" data-go="paper">White paper</a>
+            </nav>
+            <div class="callout boot-fail" id="bootFail" hidden>The page's scripts did not start, so the tool list and the numbers below are empty. Reload the page, or open it in a current Chrome, Edge, Firefox or Safari.</div>
+            <div class="resume" id="resume" hidden><span>Pick up where you left off: <b id="resumeName"></b></span><button class="btn" id="resumeBtn" type="button">open</button></div>
+            <div class="welcome-grid" id="welcomeGrid" aria-label="The tools on the list"></div>
+            <div class="kbd-hints"><span><kbd>Ctrl</kbd><kbd>K</kbd> search</span><span><kbd>Ctrl</kbd><kbd>B</kbd> tool list</span><span><kbd>Ctrl</kbd><kbd>1</kbd>–<kbd>9</kbd> quick jump</span></div>
+          </section>
+
+          <section class="sec" id="start" aria-labelledby="start-h">
+            <div class="eyebrow">Start here</div>
+            <h2 id="start-h">Using it, step by step</h2>
+            <ol class="steps">
+              <li><b>Pick a tool.</b> Click a card above, or a name in the list on the left (on a phone, tap <b>☰ tools</b>). It opens here, inside the shell, from its own web address.</li>
+              <li><b>Jump without the mouse.</b> Press <kbd>Ctrl</kbd><kbd>K</kbd> (<kbd>⌘</kbd><kbd>K</kbd> on a Mac), type part of a name, then <kbd>Enter</kbd>. In the installed app, <kbd>Ctrl</kbd><kbd>1</kbd> to <kbd>Ctrl</kbd><kbd>9</kbd> open the tools in the order the list numbers them, with or without a filter typed (in an ordinary browser tab the browser may keep those keys for its own tabs).</li>
+              <li><b>Come back.</b> <b>⌂ home</b> at the top of an open tool, or the FallShell name, returns to this page. <b>open ↗</b> opens the tool in a tab of its own.</li>
+              <li><b>Try the side panel.</b> Type a sentence about how something is going. The panel names a band and suggests one question to ask yourself next. Press <kbd>Enter</kbd> to keep the line: the tally and history tabs show what you kept, on this device only.</li>
+              <li><b>Keep a copy, or clear it.</b> The history tab saves everything this browser holds for the shell to a file, or wipes it.</li>
+              <li><b>Install it.</b> In Chrome or Edge, press <b>install</b> at the top right and FallShell opens like an app. The shell itself then works offline; each tool needs its own connection unless that tool keeps an offline copy.</li>
+            </ol>
+          </section>
+
+          <section class="sec" id="how" aria-labelledby="how-h">
+            <div class="eyebrow">How it works</div>
+            <h2 id="how-h">Three flows, drawn from the code</h2>
+            <p>Everything the shell decides is made by small JavaScript modules (the kernels) that the page imports, so the logic you use here is the logic the tests and the mutation gate check. The names in the boxes are the real function names.</p>
+            <div class="diagrams">
+              <figure class="dg" aria-labelledby="dgA-h">
+                <h3 id="dgA-h">Opening a tool</h3>
+                <svg viewBox="0 0 300 470" role="img" aria-label="You choose a tool; visible() puts every control in one order; toolByUrl() refuses any address not on the list; a sandboxed frame loads the tool's own page; this browser remembers the last tool.">
+                  <g class="k"><rect x="10" y="8" width="280" height="62" rx="10"/></g><text class="n" x="24" y="30">1</text><text class="t" x="44" y="32">You choose</text><text class="s" x="44" y="52">list · Ctrl+K · Ctrl+1–9</text>
+                  <path class="ar" d="M150 72 V96"/><path class="ah" d="M145 94 L150 102 L155 94 Z"/>
+                  <g><rect x="10" y="104" width="280" height="62" rx="10"/></g><text class="n" x="24" y="126">2</text><text class="t" x="44" y="128">visible(TOOLS, query)</text><text class="s" x="44" y="148">one order for all three controls</text>
+                  <path class="ar" d="M150 168 V192"/><path class="ah" d="M145 190 L150 198 L155 190 Z"/>
+                  <g><rect x="10" y="200" width="280" height="62" rx="10"/></g><text class="n" x="24" y="222">3</text><text class="t" x="44" y="224">toolByUrl(TOOLS, address)</text><text class="s" x="44" y="244">not on the list → refused</text>
+                  <path class="ar" d="M150 264 V288"/><path class="ah" d="M145 286 L150 294 L155 286 Z"/>
+                  <g><rect x="10" y="296" width="280" height="62" rx="10"/></g><text class="n" x="24" y="318">4</text><text class="t" x="44" y="320">Sandboxed frame</text><text class="s" x="44" y="340">the tool's own page, own address</text>
+                  <path class="ar" d="M150 360 V384"/><path class="ah" d="M145 382 L150 390 L155 382 Z"/>
+                  <g class="k"><rect x="10" y="392" width="280" height="62" rx="10"/></g><text class="n" x="24" y="414">5</text><text class="t" x="44" y="416">IndexedDB, this device</text><text class="s" x="44" y="436">last tool and layout, nothing sent</text>
+                </svg>
+              </figure>
+              <figure class="dg" aria-labelledby="dgB-h">
+                <h3 id="dgB-h">The side panel</h3>
+                <svg viewBox="0 0 300 470" role="img" aria-label="You type a line; classifyKappaBand counts marker phrases and picks a band; pickOpForBand picks one operation and its question; Enter keeps the line and keep() adds one to that band's ring; foldNumber and the history are stored on this device.">
+                  <g class="k"><rect x="10" y="8" width="280" height="62" rx="10"/></g><text class="n" x="24" y="30">1</text><text class="t" x="44" y="32">You type a line</text><text class="s" x="44" y="52">read here, sent nowhere</text>
+                  <path class="ar" d="M150 72 V96"/><path class="ah" d="M145 94 L150 102 L155 94 Z"/>
+                  <g><rect x="10" y="104" width="280" height="62" rx="10"/></g><text class="n" x="24" y="126">2</text><text class="t" x="44" y="128">classifyKappaBand(text)</text><text class="s" x="44" y="148">counts marker phrases → a band</text>
+                  <path class="ar" d="M150 168 V192"/><path class="ah" d="M145 190 L150 198 L155 190 Z"/>
+                  <g><rect x="10" y="200" width="280" height="62" rx="10"/></g><text class="n" x="24" y="222">3</text><text class="t" x="44" y="224">pickOpForBand(band)</text><text class="s" x="44" y="244">one operation → one question</text>
+                  <path class="ar" d="M150 264 V288"/><path class="ah" d="M145 286 L150 294 L155 286 Z"/>
+                  <g><rect x="10" y="296" width="280" height="62" rx="10"/></g><text class="n" x="24" y="318">4</text><text class="t" x="44" y="320">Enter → keep(S, ring)</text><text class="s" x="44" y="340">one added to that band's ring</text>
+                  <path class="ar" d="M150 360 V384"/><path class="ah" d="M145 382 L150 390 L155 382 Z"/>
+                  <g class="k"><rect x="10" y="392" width="280" height="62" rx="10"/></g><text class="n" x="24" y="414">5</text><text class="t" x="44" y="416">foldNumber(S) · history</text><text class="s" x="44" y="436">F = Π pᵉ, kept in IndexedDB</text>
+                </svg>
+              </figure>
+              <figure class="dg" aria-labelledby="dgC-h">
+                <h3 id="dgC-h">Every change, on GitHub's runner</h3>
+                <svg viewBox="0 0 300 470" role="img" aria-label="A push runs every test file, then witness mutates each kernel and the tests must fail, then the receipt is re-derived and must equal the committed one, then every listed tool is checked live, then GitHub Pages serves the same files.">
+                  <g class="k"><rect x="10" y="8" width="280" height="62" rx="10"/></g><text class="n" x="24" y="30">1</text><text class="t" x="44" y="32">git push</text><text class="s" x="44" y="52">a reviewed commit to main</text>
+                  <path class="ar" d="M150 72 V96"/><path class="ah" d="M145 94 L150 102 L155 94 Z"/>
+                  <g><rect x="10" y="104" width="280" height="62" rx="10"/></g><text class="n" x="24" y="126">2</text><text class="t" x="44" y="128">Tests, then witness</text><text class="s" x="44" y="148">each kernel mutated; tests must fail</text>
+                  <path class="ar" d="M150 168 V192"/><path class="ah" d="M145 190 L150 198 L155 190 Z"/>
+                  <g><rect x="10" y="200" width="280" height="62" rx="10"/></g><text class="n" x="24" y="222">3</text><text class="t" x="44" y="224">Receipt re-derived</text><text class="s" x="44" y="244">must equal receipts/gate.json</text>
+                  <path class="ar" d="M150 264 V288"/><path class="ah" d="M145 286 L150 294 L155 286 Z"/>
+                  <g><rect x="10" y="296" width="280" height="62" rx="10"/></g><text class="n" x="24" y="318">4</text><text class="t" x="44" y="320">Tool check</text><text class="s" x="44" y="340">each tool live, frameable, public</text>
+                  <path class="ar" d="M150 360 V384"/><path class="ah" d="M145 382 L150 390 L155 382 Z"/>
+                  <g class="k"><rect x="10" y="392" width="280" height="62" rx="10"/></g><text class="n" x="24" y="414">5</text><text class="t" x="44" y="416">GitHub Pages serves it</text><text class="s" x="44" y="436">the same files, nothing built</text>
+                </svg>
+              </figure>
+            </div>
+            <h3>Traced on this page, just now</h3>
+            <p class="muted">These rows are not typed in. When this page loaded, it ran its own kernels on the inputs on the left; the right-hand column is what they returned.</p>
+            <table class="trace" aria-label="A real run of the kernels"><tbody id="traceRows"></tbody></table>
+          </section>
+
+          <section class="sec" id="blueprint" aria-labelledby="bp-h">
+            <div class="eyebrow">Blueprint</div>
+            <h2 id="bp-h">How it is built, part by part</h2>
+            <p>The page is a single HTML file with no build step. The parts that make decisions are kernels: pure functions with their own tests, each put through a mutation gate (witness) that changes the code on purpose, one operator at a time, and requires the tests to fail. The gate numbers below are read from <a href="receipts/gate.json">the receipt</a>, which GitHub's runner re-derives on every push.</p>
+            <p class="facts" id="bpSummary" style="text-align:left"></p>
+            <div class="cards" id="bpKernels"></div>
+            <div class="cards">
+              <div class="card"><h4>index.html</h4><p>The page you are on: the list, the frame, the side panel and this explainer. It holds no decision of its own; it calls the kernels.</p><div class="gate">test/page.test.mjs: its module script parses, every name it imports exists, every element it looks up exists, no id is used twice, no number is typed into its text. CI's page check: every same-repo link resolves, no placeholder, no committed key.</div></div>
+              <div class="card"><h4>sw.js</h4><p>Keeps a copy of the shell's own files so it opens offline. It asks the network first, so an update is never hidden behind an old copy, and it never touches the tools' pages.</p><div class="gate">test/page.test.mjs: every file the page loads is on its list.</div></div>
+              <div class="card"><h4>manifest.webmanifest</h4><p>Lets Chrome and Edge install the page as an app with its own window and icon.</p><div class="gate">Linked from the page; the page check confirms the file is there.</div></div>
+              <div class="card"><h4>data/basis.json</h4><p>The sourced figures the cost case reads (wage, inflation), vendored byte for byte from sjgant80-hub/sovereign-enterprise.</p><div class="gate">test/shellcase.test.mjs pins its git blob hash, so a changed figure fails the build.</div></div>
+              <div class="card"><h4>tools/receipt.mjs → receipts/gate.json</h4><p>Runs every test, then witness over every kernel, then the fuzz battery (hostile inputs; a function that throws fails), and writes the receipt this page reads.</p><div class="gate">CI re-derives the receipt on every push and fails if it differs from the committed copy.</div></div>
+              <div class="card"><h4>tools/check-tools.mjs</h4><p>For every listed tool: the page answers, it allows itself to be framed, and its repository is public, so a private project can never be listed on this public page.</p><div class="gate">CI, on every push and once a day.</div></div>
+              <div class="card"><h4>witness.baseline.json</h4><p>Mutants a reviewer proved can never be told apart from the original, each with its written reason. A reason is required; an entry without one counts as a survivor.</p><div class="gate" id="bpBaseline"></div></div>
+              <div class="card"><h4>.github/workflows/gate.yml</h4><p>Runs the page check, the tests, the receipt and the tool check on GitHub's runner; nothing here is trusted on a laptop's word.</p><div class="gate"><a href="https://github.com/sjgant80-hub/fallshell/actions">The runs, in public</a></div></div>
+            </div>
+          </section>
+
+          <section class="sec" id="adoption" aria-labelledby="ad-h">
+            <div class="eyebrow">Adoption</div>
+            <h2 id="ad-h">What it does for a team, and how to roll it out</h2>
+            <p>Most teams work across a handful of web tools: a ticket system, a dashboard, a wiki, internal pages. Each lives in its own tab and bookmark, new starters get a list of links, and nobody can point to the one approved list. FallShell turns that list into one page: everyone opens the same window, finds any tool by typing part of its name, and the list itself is a reviewed file in your own repository.</p>
+            <h3>Roll-out</h3>
+            <ol class="steps">
+              <li><b>Try it here.</b> Nothing to install, nothing to sign up for.</li>
+              <li><b>Fork the repository</b> (MIT licence): github.com/sjgant80-hub/fallshell.</li>
+              <li><b>Put in your own tools.</b> The list is in <code>src/shell.mjs</code>: a category, a name, a one-line description and the address of each. Set <code>HOME</code> to the web address your tools live under.</li>
+              <li><b>Push.</b> CI runs the tests, the mutation gate and the receipt, and the tool check refuses any listed tool that is down or refuses to be framed (and, on a GitHub Pages address, any whose repository is private).</li>
+              <li><b>Publish.</b> Turn on GitHub Pages, or copy the files to any web server you already run, internal ones included. There is nothing to build and no server process.</li>
+              <li><b>Send people one link.</b> On Chrome or Edge they can install it as an app; on a phone the list and the panel open as drawers.</li>
+            </ol>
+            <p class="muted">What changes for people: one place to start, the same order and shortcuts for everyone, and a new tool reaches the whole team in one reviewed change instead of an email of links.</p>
+          </section>
+
+          <section class="sec" id="business" aria-labelledby="biz-h">
+            <div class="eyebrow">For business</div>
+            <h2 id="biz-h">The brochure</h2>
+            <p><b>In one breath:</b> one page your team installs once, that opens every web tool you list inside itself, with one search box and one set of shortcuts, owned outright and running on nothing but static files.</p>
+
+            <h3>What it does for each role</h3>
+            <div class="cards">
+              <div class="card"><div class="role">CEO</div><p>One front door to the tools the business already pays for, owned outright under MIT. Changing the list is a reviewed commit in your own repository, not a ticket with a vendor.</p></div>
+              <div class="card"><div class="role">CFO</div><p>No licence fee and no server bill for the shell itself. The time cost it targets is computed below from ONS figures and your own numbers, with every source shown.</p></div>
+              <div class="card"><div class="role">COO</div><p>The same list, order and shortcuts for everyone. A new starter gets one link instead of a page of bookmarks; a tool added or retired reaches everyone at once.</p></div>
+              <div class="card"><div class="role">CTO / CISO</div><p>Static files, no backend, no account, no telemetry in the shell. Only addresses on the list load in the frame. Every decision is mutation-gated on GitHub's runner and every listed tool is checked live in CI.</p></div>
+              <div class="card"><div class="role">The teams</div><p>Type to find, <kbd>Enter</kbd> to open, back to home in one click. The shell opens offline once installed, and the reflection panel keeps its notes on their own device.</p></div>
+            </div>
+
+            <h3>The cost case, with your numbers</h3>
+            <p>What the minutes your team spends getting to its web tools cost a year today, and what they cost if the shell takes a share of that time off. The boxes start with example numbers, not measurements: put in your own. Staff time is valued at the UK median hourly wage with no on-costs added, which is a floor; inflation is applied to each later year. Nothing is added for the shell, because it has no licence fee and no server.</p>
+            <div class="case">
+              <div class="case-in">
+                <label for="cPeople">People who use these tools<input id="cPeople" type="number" min="0" step="1" inputmode="numeric"></label>
+                <label for="cMinutes">Minutes a week each spends finding, opening and switching between them<input id="cMinutes" type="number" min="0" step="1" inputmode="numeric"></label>
+                <label for="cShare">Share of that time you expect the shell to give back (%)<input id="cShare" type="number" min="0" max="100" step="1" inputmode="numeric"></label>
+                <label for="cYears">Years<input id="cYears" type="number" min="1" max="10" step="1" inputmode="numeric"></label>
+              </div>
+              <div class="case-out" id="caseOut" aria-live="polite"></div>
+              <ul class="sources" id="caseSources"></ul>
+            </div>
+            <h3>Against what you pay now</h3>
+            <p>We hold no sourced price for a paid launcher or intranet portal, so this page does not compare against one. The comparison it can make is the one above: the time your team spends today, against the same time less the share you expect back. The shell adds no licence fee, no per-user charge and no server.</p>
+
+            <h3>Security and data protection</h3>
+            <ul>
+              <li><b>What runs:</b> static files from this repository, served as they are. There is no server-side code, no database and no login.</li>
+              <li><b>What it keeps:</b> the last tool opened, the panel layout, and the reflection tally and history, in this browser's IndexedDB on this device. The history tab exports it to a file or wipes it.</li>
+              <li><b>What leaves the device:</b> the pages of the tools you open, fetched from their own addresses; the font files, from Google Fonts; and the code of two optional helpers (the AI chip and the autopilot) from the estate's site, which do nothing until someone switches them on. Nothing you type into the shell is sent anywhere by the shell.</li>
+              <li><b>The AI helpers:</b> off by default. In local mode an open model downloads to the browser and runs there. In bring-your-own-key mode, what you ask goes straight to the provider you chose, under your own account with them; the key is held in that tab only unless you tick "remember", and it is never sent through us.</li>
+              <li><b>Only listed tools load:</b> the frame takes an address only if it is on the list, so a remembered or injected address that is not listed is refused, and every name and description is escaped before it is placed into the page.</li>
+              <li><b>UK GDPR:</b> no personal data reaches AI Native Solutions from the shell, because there is no server of ours behind it. Anything kept by the reflection panel stays in the person's own browser, and your organisation decides which tools the list contains.</li>
+            </ul>
+
+            <h3>Roll-out</h3>
+            <p>Fork, put in your tools, push (CI checks them), publish on Pages or your own web server, send one link. The steps are in <a href="#adoption" data-go="adoption">Adoption</a> above.</p>
+
+            <h3>Ownership, support and exit</h3>
+            <ul>
+              <li><b>Supplier:</b> AI Native Solutions, <a href="https://www.ai-nativesolutions.com" rel="noopener">www.ai-nativesolutions.com</a>. Contact is through that site.</li>
+              <li><b>Support, SLA, warranty and liability:</b> agreed per deployment, in each deployment's agreement.</li>
+              <li><b>Licence:</b> MIT. You own your copy, change it and run it anywhere.</li>
+              <li><b>Exit:</b> it keeps running without us. It is static files with no call home and no account to close. The two optional helpers load from the estate's site; delete their two script lines and nothing else changes.</li>
+            </ul>
+
+            <h3>Risks, answered straight</h3>
+            <ul>
+              <li><b>Some web tools refuse to be shown inside another page</b> (X-Frame-Options or a frame-ancestors policy). The shell cannot override that. The CI tool check refuses such a tool on the list, and <b>open ↗</b> opens any tool in its own tab.</li>
+              <li><b>Browser storage is shared per web address.</b> Every page served from the same origin (for this copy, sjgant80-hub.github.io) shares one browser storage, and a listed tool on that origin can read the shell's history. List only tools you trust; for a deployment, serve the shell from an origin of its own.</li>
+              <li><b>The side panel is a prompt, not a measurement.</b> It counts marker phrases in what you type and picks a question. It is not a clinical, psychological or HR assessment, and nothing should be decided from it.</li>
+              <li><b>It does not sign anyone in.</b> No single sign-on, no permissions: each tool keeps its own login and its own access rules.</li>
+              <li><b>Offline is the shell, not the tools.</b> The shell opens offline after the first visit; a tool works offline only if that tool keeps its own copy.</li>
+              <li><b>The list on this copy is short.</b> It holds the estate's own public tools; for a business the value is its own list.</li>
+            </ul>
+
+            <h3>The case for the board</h3>
+            <p>FallShell gives everyone one front door to the web tools the business already uses. It has no licence fee, needs no server, and the business owns the code outright. Its behaviour is proven on every change by tests and a mutation gate on GitHub's runner, and its list is checked live, so a dead, unframeable or private entry cannot ship. The return is the staff time you expect it to give back, valued at the ONS median wage: work it out above with your own numbers. The risk is small and reversible: it is a static page, and removing it means removing a link.</p>
+          </section>
+
+          <section class="sec" id="faq" aria-labelledby="faq-h">
+            <div class="eyebrow">Questions buyers asked</div>
+            <h2 id="faq-h">Read cold by a CFO, a CTO/CISO, a COO and procurement</h2>
+            <details><summary><span class="who">CFO</span>Where does the money figure come from?</summary><p>Your people × your minutes a week × the weeks in a year, valued at the ONS median hourly wage (no on-costs, so it is a floor), then the share you expect back. Each later year rises by the ONS inflation figure. Both figures are listed under the case with their links; the inputs are yours.</p></details>
+            <details><summary><span class="who">CFO</span>What does the shell itself cost us?</summary><p>No licence fee (MIT) and no server: it is static files on hosting you already have. Support, if you want it, is agreed per deployment with AI Native Solutions.</p></details>
+            <details><summary><span class="who">CTO / CISO</span>Can a tool in the frame read our data?</summary><p>A tool on the same web address (origin) as the shell shares its browser storage and could read the shell's history; a tool on another origin cannot. That is why the list is code, reviewed on every change, and why a deployment should serve the shell from an origin of its own.</p></details>
+            <details><summary><span class="who">CTO / CISO</span>What does it send to you?</summary><p>Nothing. There is no analytics, no telemetry and no server of ours. The requests the page makes are listed under Security and data protection above.</p></details>
+            <details><summary><span class="who">CTO / CISO</span>How do I know the tests mean anything?</summary><p>Witness changes each kernel on purpose, one operator at a time (a <code>&lt;</code> becomes <code>&lt;=</code>, an <code>&amp;&amp;</code> becomes <code>||</code>), and runs that kernel's tests against each change. A change the tests do not notice is a survivor and fails the gate. On the last receipt: <span data-r="totals.killed"></span> of <span data-r="totals.mutants"></span> changes caught, <span data-r="totals.survived"></span> survived, <span data-r="totals.baselined"></span> proven equivalent with a written reason. Hostile inputs were thrown at <span data-r="totals.fuzzed"></span> functions; <span data-r="totals.fuzzThrows"></span> threw.</p></details>
+            <details><summary><span class="who">COO</span>How do we add our own tools, and what if one will not load inside?</summary><p>Edit the list in <code>src/shell.mjs</code> and push; CI checks every entry. If a tool refuses to be framed, the check names it and the build fails, and <b>open ↗</b> still opens any tool in its own tab.</p></details>
+            <details><summary><span class="who">COO</span>Does it work on phones?</summary><p>Yes: on a narrow screen the tool list and the side panel open as drawers from the top bar, and the explainer reflows to one column.</p></details>
+            <details><summary><span class="who">Procurement</span>Who supplies it, and who do we contract with?</summary><p>AI Native Solutions (<a href="https://www.ai-nativesolutions.com" rel="noopener">www.ai-nativesolutions.com</a>); contact through that site. Support, SLA, warranty and liability are set in each deployment's agreement.</p></details>
+            <details><summary><span class="who">Procurement</span>Licence, lock-in and exit?</summary><p>MIT. You hold the code. It keeps running without us: no call home, no account, no subscription to cancel.</p></details>
+            <details><summary><span class="who">Procurement</span>Accessibility?</summary><p>Every control is a real button or link, reachable by keyboard with a visible focus ring; search works from the keyboard alone (<kbd>Ctrl</kbd><kbd>K</kbd>, arrow keys, <kbd>Enter</kbd>, <kbd>Esc</kbd>); the diagrams carry text descriptions.</p></details>
+          </section>
+
+          <section class="sec" id="paper" aria-labelledby="paper-h">
+            <div class="eyebrow">White paper</div>
+            <h2 id="paper-h">One window, owned</h2>
+            <div class="paper">
+              <h3>The problem</h3>
+              <p>Work happens in web tools, and every tool is its own tab, bookmark and address. Lists of links drift; nobody can say which tools are the approved ones; a new person spends their first week collecting addresses. Portals that fix this are usually another hosted service with its own accounts and its own bill.</p>
+              <h3>The design</h3>
+              <p>FallShell is one static page. The list of tools is code (<code>src/shell.mjs</code>), so changing it is a reviewed commit. One function, <code>visible()</code>, decides the order for the sidebar, the search box and the number shortcuts, so they can never disagree. One guard, <code>toolByUrl()</code>, stands in front of the frame: only an address on the list is ever loaded, so a remembered address of a tool that was since removed, or anything injected, is refused. What the shell remembers stays in the browser's own storage on the device. A service worker keeps the shell's own files for offline use and asks the network first, so an update is never hidden.</p>
+              <h3>Why the list is checked</h3>
+              <p>A public page that lists tools is also a public statement about them. This shell once listed private projects by name; they were removed, and the tool check now fails the build if a listed tool's repository is private, if its page is down, or if it refuses to be framed. The check runs on every push and once a day, so a tool that goes dark is caught without anyone looking.</p>
+              <h3>What is proven, and how</h3>
+              <p>Each kernel has its own tests, and witness (<span data-r="witness.tag"></span>, pinned) mutates each kernel and requires the tests to catch every change. A change that provably cannot alter behaviour is recorded with a written reason instead of being hidden. The fuzz battery feeds hostile inputs to every function the page calls; none may throw. The receipt records it all, and GitHub's runner re-derives it on every push: <span data-r="suite.pass"></span> tests pass, <span data-r="totals.killed"></span> of <span data-r="totals.mutants"></span> mutants caught.</p>
+              <h3>The reflection panel</h3>
+              <p>The side panel runs foldkit, a small module vendored unchanged from its own repository. It counts marker phrases in the line you type (for example "i feel" or "i notice"), picks the band with the most, and maps that band to one of <span data-k="ops"></span> operations, each with one question to ask yourself. Kept lines add to a tally with one count per band (<span data-k="bands"></span> bands); the tally is also shown as a single number, the product of a prime per band raised to its count, so each tally has exactly one number. It is a prompt for a moment of reflection, nothing more: it measures nothing about a person.</p>
+              <h3>What it does not do</h3>
+              <p>It does not sign anyone in, grant permissions, merge data between tools, make a tool work offline, or show a tool that refuses to be framed. It is a front door, deliberately small, so that it can be read, tested and owned.</p>
+              <h3>Owning it</h3>
+              <p>MIT, static files, no server, no account. Fork it, change the list, publish it where your team already works. It keeps running whether or not its supplier does.</p>
+            </div>
+          </section>
+
+          <footer class="foot">
+            <div class="credit">Powered by the Konomi architecture, created by Thomas Frumkin.</div>
+            <div>Supplied by AI Native Solutions · <a href="https://www.ai-nativesolutions.com" rel="noopener">www.ai-nativesolutions.com</a> · MIT licence</div>
+            <div><a href="https://github.com/sjgant80-hub/fallshell">Source on GitHub</a> · <a href="receipts/gate.json">Gate receipt</a> · <a href="llms.txt">llms.txt</a></div>
+          </footer>
+        </div>
       </div>
-    </div>
-    <aside class="right">
+      <div class="frame-view" id="frameView" hidden>
+        <div class="iframe-head">
+          <span class="dot"></span>
+          <span class="name" id="frameName"></span>
+          <span class="cat-tag" id="frameCat"></span>
+          <span class="url" id="frameUrl"></span>
+          <button class="open-external" id="frameHome" type="button">⌂ home</button>
+          <a class="open-external" id="frameOpen" target="_blank" rel="noopener">open ↗</a>
+        </div>
+        <iframe id="frame" title="The open tool" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-storage-access-by-user-activation allow-downloads" allow="clipboard-read; clipboard-write; camera; microphone; display-capture"></iframe>
+      </div>
+    </main>
+    <aside class="right" id="panelAside" aria-label="Reflection panel">
       <div class="foldkit-panel">
-        <div class="fk-tabs">
-          <div class="fk-tab on" data-fv="classify">κ classify</div>
-          <div class="fk-tab" data-fv="fingerprint">F(S⃗)</div>
-          <div class="fk-tab" data-fv="history">history</div>
+        <div class="fk-tabs" role="tablist">
+          <button class="fk-tab on" type="button" role="tab" aria-selected="true" data-fv="classify">reflect</button>
+          <button class="fk-tab" type="button" role="tab" aria-selected="false" data-fv="fingerprint">tally</button>
+          <button class="fk-tab" type="button" role="tab" aria-selected="false" data-fv="history">history</button>
         </div>
         <div class="fk-view on" data-view="classify">
-          <h3>text → κ band</h3>
-          <textarea id="fkText" placeholder="paste or type text · classifier picks the band + op + probe as you go"></textarea>
-          <div class="band-card" id="bandCard">
-            <div class="band-glyph" id="bandGlyph">●</div>
-            <div class="band-name" id="bandName">ground</div>
-            <div class="band-range" id="bandRange">κ &lt; 0.2</div>
-            <div class="band-warn" id="bandWarn" style="display:none"></div>
+          <h3>a line → a band → a question</h3>
+          <textarea id="fkText" aria-label="Type a line to reflect on" placeholder="type how something is going · the band and the question update as you type"></textarea>
+          <div class="fk-hint"><span><kbd>Enter</kbd> keeps it · <kbd>Shift</kbd><kbd>Enter</kbd> new line</span><button class="btn" id="fkKeep" type="button">keep</button></div>
+          <div class="fk-status" id="fkStatus" aria-live="polite"></div>
+          <div class="band-card">
+            <div class="band-glyph" id="bandGlyph"></div>
+            <div class="band-name" id="bandName"></div>
+            <div class="band-range" id="bandRange"></div>
+            <div class="band-warn" id="bandWarn" hidden></div>
           </div>
-          <div class="op-card" id="opCard">
+          <div class="op-card">
             <div class="op-head">
-              <span class="op-kanji" id="opKanji">雷</span>
-              <span class="op-verb" id="opVerb">MANIFEST</span>
-              <span class="op-arrow" id="opArrow">I→P</span>
+              <span class="op-kanji" id="opKanji"></span>
+              <span class="op-verb" id="opVerb"></span>
+              <span class="op-arrow" id="opArrow"></span>
             </div>
-            <div class="op-probe" id="opProbe">say it out loud</div>
+            <div class="op-probe" id="opProbe"></div>
           </div>
+          <p class="fk-note">A prompt for reflection, not a measurement: the band comes from counting marker phrases in what you type. Kept lines stay in this browser.</p>
         </div>
         <div class="fk-view" data-view="fingerprint">
-          <h3>state vector F(S⃗)</h3>
-          <div class="fs-card"><div class="fs-label">rings hit (running)</div><div class="fs-value" id="fsRings">[0,0,0,0,0,0,0]</div></div>
-          <div class="fs-card"><div class="fs-label">signature</div><div class="fs-value fs-sig" id="fsSig">∅</div></div>
-          <div class="fs-card"><div class="fs-label">F = Π p^e</div><div class="fs-value" id="fsNum">1</div></div>
-          <div class="fs-card"><div class="fs-label">depth sum</div><div class="fs-value" id="fsSum">0</div></div>
-          <button class="btn" id="fsReset" style="width:100%;margin-top:6px">reset fingerprint</button>
+          <h3>the tally of kept lines</h3>
+          <div class="fs-card"><div class="fs-label">count per band (ground → resolution)</div><div class="fs-value" id="fsRings"></div></div>
+          <div class="fs-card"><div class="fs-label">signature</div><div class="fs-value fs-sig" id="fsSig"></div></div>
+          <div class="fs-card"><div class="fs-label">F = Π pᵉ (one number per tally)</div><div class="fs-value" id="fsNum"></div></div>
+          <div class="fs-card"><div class="fs-label">lines kept</div><div class="fs-value" id="fsSum"></div></div>
+          <button class="btn" id="fsReset" type="button" style="width:100%;margin-top:6px">reset the tally</button>
         </div>
         <div class="fk-view" data-view="history">
-          <h3>classification history</h3>
-          <div class="history-list" id="fkHistory"><div class="empty">no classifications yet</div></div>
-          <button class="btn" id="clearHistory" style="width:100%;margin-top:10px">clear history</button>
+          <h3>kept lines, newest first</h3>
+          <div class="history-list" id="fkHistory"></div>
+          <div class="row2"><button class="btn" id="exportState" type="button">export</button><button class="btn" id="clearHistory" type="button">clear</button></div>
         </div>
       </div>
     </aside>
+    <div class="scrim" id="scrim"></div>
   </div>
 </div>
-<div class="search-modal" id="searchModal">
+<div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Jump to a tool">
   <div class="box">
-    <input type="text" id="searchInput" placeholder="jump to any tool · type to filter · ↑↓ enter" autocomplete="off">
-    <div class="results" id="searchResults"></div>
+    <input type="text" id="searchInput" placeholder="jump to any tool · type to filter · ↑↓ enter" autocomplete="off" aria-label="Search the tools">
+    <div class="results" id="searchResults" role="listbox"></div>
   </div>
 </div>
-<div class="installed-hint" id="installedHint">◈ installed as desktop app</div>
+<div class="notice" id="notice" role="status" aria-live="polite" hidden></div>
 
+<script>
+// boot guard: if the module below cannot load or link (an old cached copy, a very old browser), say so instead of
+// leaving an empty page.
+setTimeout(function () { if (!window.__fsReady) { var n = document.getElementById('bootFail'); if (n) n.hidden = false; } }, 6000);
+</script>
 <script type="module">
 import fk from './foldkit.js';
+import { TOOLS, HOME, visible, groups, quickPick, toolByUrl, keep, recent, escapeHtml as esc, suggestNext, flagText, snapshot } from './src/shell.mjs';
+import { DEFAULTS, shellCase, fromForm, sourcesOf } from './src/shellcase.mjs';
 
-const ESTATE = [
-  { category: 'Insight', name: 'FallMirror', url: 'https://sjgant80-hub.github.io/fallmirror/', desc: 'private reflection · 7-ring probes' },
-  { category: 'Signal', name: 'FallSignature', url: 'https://sjgant80-hub.github.io/fallsignature/', desc: 'Ed25519 content signing' },
-  { category: 'Signal', name: 'Mesh 89 Tracker', url: 'https://sjgant80-hub.github.io/mesh-89-tracker/', desc: 'WebRTC peer count → 89' },
-  { category: 'Signal', name: 'Hello Device', url: 'https://sjgant80-hub.github.io/hello-device/', desc: 'browser capability check' },
-  { category: 'Signal', name: 'Quine Cube Runner', url: 'https://sjgant80-hub.github.io/quine-cube-runner/', desc: 'programs that print themselves' },
-];
-const CATEGORIES = ['Insight','Substrate','Signal','Ops'];
+const $ = (id) => document.getElementById(id);
+const body = $('body');
+const mobile = window.matchMedia('(max-width: 760px)');
+const MAC = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent || '');
+const MOD = MAC ? '⌘' : 'Ctrl ';
+const SAMPLE_QUERY = 'signal';
+const SAMPLE_LINE = 'I feel sad and lonely today';
+const UNLISTED = HOME + 'not-on-the-list/';
+const SECTIONS = ['what', 'start', 'how', 'blueprint', 'adoption', 'business', 'faq', 'paper'];
 
-// ============ IDB ============
-const DB_NAME='fallshell', DB_V=1;
-let db;
-const idbOpen = () => new Promise((res,rej)=>{
-  const r=indexedDB.open(DB_NAME,DB_V);
-  r.onupgradeneeded=(e)=>{const d=e.target.result;
-    if(!d.objectStoreNames.contains('kv'))d.createObjectStore('kv');
-    if(!d.objectStoreNames.contains('history'))d.createObjectStore('history',{keyPath:'id',autoIncrement:true});
-  };
-  r.onsuccess=()=>{db=r.result;res(db);};
-  r.onerror=()=>rej(r.error);
-});
-const idbGet = (store,key) => new Promise((res)=>{const tx=db.transaction(store).objectStore(store).get(key);tx.onsuccess=()=>res(tx.result);tx.onerror=()=>res(null);});
-const idbPut = (store,val,key) => new Promise((res)=>{const s=db.transaction(store,'readwrite').objectStore(store);const tx=key===undefined?s.put(val):s.put(val,key);tx.onsuccess=()=>res();tx.onerror=()=>res();});
-const idbAll = (store) => new Promise((res)=>{const tx=db.transaction(store).objectStore(store).getAll();tx.onsuccess=()=>res(tx.result||[]);tx.onerror=()=>res([]);});
-const idbClear = (store) => new Promise((res)=>{const tx=db.transaction(store,'readwrite').objectStore(store).clear();tx.onsuccess=()=>res();tx.onerror=()=>res();});
+// ============ BROWSER STORAGE (IndexedDB, this device only; every call survives a browser that refuses it) ============
+let db = null;
+function idbOpen() {
+  return new Promise((res) => {
+    try {
+      const r = indexedDB.open('fallshell', 1);
+      r.onupgradeneeded = (e) => { const d = e.target.result;
+        if (!d.objectStoreNames.contains('kv')) d.createObjectStore('kv');
+        if (!d.objectStoreNames.contains('history')) d.createObjectStore('history', { keyPath: 'id', autoIncrement: true });
+      };
+      r.onsuccess = () => { db = r.result; res(db); };
+      r.onerror = () => res(null);
+    } catch { res(null); }
+  });
+}
+function idbReq(store, mode, fn, fallback) {
+  return new Promise((res) => {
+    if (!db) return res(fallback);
+    try { const q = fn(db.transaction(store, mode).objectStore(store)); q.onsuccess = () => res(q.result === undefined ? fallback : q.result); q.onerror = () => res(fallback); }
+    catch { res(fallback); }
+  });
+}
+const idbGet = (store, key) => idbReq(store, 'readonly', (s) => s.get(key), null);
+const idbPut = (store, val, key) => idbReq(store, 'readwrite', (s) => (key === undefined ? s.put(val) : s.put(val, key)), null);
+const idbAll = (store) => idbReq(store, 'readonly', (s) => s.getAll(), []);
+const idbClear = (store) => idbReq(store, 'readwrite', (s) => s.clear(), null);
 
 // ============ STATE ============
 let currentTool = null;
 let filterQuery = '';
-const state = { S: [0,0,0,0,0,0,0], leftOpen:true, rightOpen:true };
-const $ = (id) => document.getElementById(id);
-const body = $('body');
+let S = keep([], -1);
+let classified = 0;
+const layout = { leftOpen: true, rightOpen: true };
 
-// ============ RENDER LEFT SIDEBAR ============
-function renderTools(){
+// ============ NOTICES ============
+let noticeTimer;
+function notice(text, warn) {
+  const n = $('notice');
+  n.textContent = text;
+  n.classList.toggle('warn', Boolean(warn));
+  n.hidden = false;
+  clearTimeout(noticeTimer);
+  noticeTimer = setTimeout(() => { n.hidden = true; }, 6000);
+}
+
+// ============ THE TOOL LIST (one order, from the kernel) ============
+function renderTools() {
   const list = $('toolList');
-  const q = filterQuery.trim().toLowerCase();
-  const matches = ESTATE.filter(t => !q || t.name.toLowerCase().includes(q) || t.desc.toLowerCase().includes(q) || t.category.toLowerCase().includes(q));
-  if(matches.length === 0){ list.innerHTML = '<div class="tool-empty">no tools match</div>'; return; }
-  let html = '';
-  let quickIdx = 0;
-  for(const cat of CATEGORIES){
-    const catTools = matches.filter(t => t.category === cat);
-    if(catTools.length === 0) continue;
-    html += `<div class="cat"><div class="cat-title"><span>${cat}</span><span class="count">${catTools.length}</span></div>`;
-    for(const t of catTools){
-      quickIdx++;
-      const active = currentTool && currentTool.url === t.url ? ' active' : '';
-      const idx = ESTATE.indexOf(t);
-      const shortcut = quickIdx <= 9 ? `<span class="tool-num">⌘${quickIdx}</span>` : '';
-      html += `<div class="tool${active}" data-idx="${idx}" data-quick="${quickIdx}">
-        <div class="tool-head"><span class="tool-name">${t.name}${t.private?' <span class="tool-private">●</span>':''}</span>${shortcut}</div>
-        <div class="tool-desc">${t.desc}</div></div>`;
-    }
-    html += '</div>';
-  }
-  list.innerHTML = html;
-  list.querySelectorAll('.tool').forEach(el => el.addEventListener('click', () => openTool(ESTATE[+el.dataset.idx])));
+  const g = groups(TOOLS, filterQuery);
+  if (g.length === 0) { list.innerHTML = '<div class="tool-empty">no tools match</div>'; return; }
+  list.innerHTML = g.map((x) => `<div class="cat"><div class="cat-title"><span>${esc(x.category)}</span><span class="count">${x.tools.length}</span></div>`
+    + x.tools.map(({ tool, quick }) => `<button type="button" class="tool${currentTool === tool ? ' active' : ''}" data-url="${esc(tool.url)}"${currentTool === tool ? ' aria-current="page"' : ''}>`
+      + `<span class="tool-head"><span class="tool-name">${esc(tool.name)}</span>${quick ? `<span class="tool-num">${esc(MOD)}${quick}</span>` : ''}</span>`
+      + `<span class="tool-desc">${esc(tool.desc)}</span></button>`).join('') + '</div>').join('');
+  list.querySelectorAll('.tool').forEach((el) => el.addEventListener('click', () => openTool(el.dataset.url)));
 }
 
-// ============ WELCOME GRID ============
-function renderWelcome(){
+function renderWelcome() {
   const grid = $('welcomeGrid');
-  const picks = [
-    ESTATE.find(t=>t.name==='FallMirror'),
-    ESTATE.find(t=>t.name==='FallSignature'),
-    ESTATE.find(t=>t.name==='Hello Device'),
-    ESTATE.find(t=>t.name==='Mesh 89 Tracker'),
-    ESTATE.find(t=>t.name==='Quine Cube Runner'),
-    ESTATE.find(t=>t.name==='FallPx')
-  ].filter(Boolean);
-  grid.innerHTML = picks.map(t => `<div class="welcome-card" data-url="${t.url}"><div class="cn">${t.category}</div><div class="nm">${t.name}</div><div class="ds">${t.desc}</div></div>`).join('');
-  grid.querySelectorAll('.welcome-card').forEach(el => el.addEventListener('click', () => openTool(ESTATE.find(t=>t.url===el.dataset.url))));
+  grid.innerHTML = visible(TOOLS, '').map((t) => `<button type="button" class="welcome-card" data-url="${esc(t.url)}"><span class="cn">${esc(t.category)}</span><span class="nm">${esc(t.name)}</span><span class="ds">${esc(t.desc)}</span></button>`).join('');
+  grid.querySelectorAll('.welcome-card').forEach((el) => el.addEventListener('click', () => openTool(el.dataset.url)));
 }
 
-// ============ OPEN TOOL ============
-async function openTool(tool){
-  if(!tool) return;
+// ============ OPEN A TOOL (only through the guard) ============
+async function openTool(url) {
+  const tool = toolByUrl(TOOLS, url);
+  if (!tool) { notice('That address is not on the list, so the shell will not open it.', true); return; }
   currentTool = tool;
-  const wrap = $('iframeWrap');
-  wrap.innerHTML = `
-    <div class="iframe-head">
-      <span class="dot"></span>
-      <span class="name">${tool.name}</span>
-      <span class="cat-tag">${tool.category}</span>
-      <span class="url">${tool.url}</span>
-      <a href="${tool.url}" target="_blank" rel="noopener" class="open-external">open ↗</a>
-    </div>
-    <iframe src="${tool.url}" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-storage-access-by-user-activation allow-downloads" allow="clipboard-read; clipboard-write; camera; microphone; display-capture"></iframe>`;
+  $('frameName').textContent = tool.name;
+  $('frameCat').textContent = tool.category;
+  $('frameUrl').textContent = tool.url;
+  $('frameOpen').href = tool.url;
+  $('frame').src = tool.url;
+  $('home').hidden = true;
+  $('frameView').hidden = false;
+  closeDrawers();
   renderTools();
   await idbPut('kv', tool.url, 'lastTool');
-  await idbPut('history', { ts: Date.now(), tool: tool.name, url: tool.url, kind:'open' });
+  await idbPut('history', { ts: Date.now(), tool: tool.name, url: tool.url, kind: 'open' });
 }
 
-// ============ FOLDKIT PANEL ============
-function updateFoldkit(text){
-  const band = text.trim() ? fk.classifyKappaBand(text) : fk.KAPPA_BANDS.find(b=>b.name==='ground');
+function showHome(section) {
+  if (currentTool) {
+    currentTool = null;
+    $('frame').src = 'about:blank';
+    renderTools();
+  }
+  $('frameView').hidden = true;
+  $('home').hidden = false;
+  closeDrawers();
+  if (section && SECTIONS.includes(section)) {
+    const el = $(section);
+    if (el) requestAnimationFrame(() => el.scrollIntoView({ block: 'start' }));
+    try { history.replaceState(null, '', '#' + section); } catch { /* a sandboxed preview may refuse */ }
+  }
+}
+$('homeBtn').addEventListener('click', () => showHome('what'));
+$('frameHome').addEventListener('click', () => showHome());
+document.querySelectorAll('[data-go]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); showHome(a.dataset.go); }));
+
+// ============ THE SIDE PANEL (foldkit, unchanged) ============
+function preview(text) {
+  const band = text.trim() ? fk.classifyKappaBand(text) : fk.KAPPA_BANDS.find((b) => b.name === 'ground');
   const op = fk.pickOpForBand(band.name);
   $('bandGlyph').textContent = band.glyph;
   $('bandName').textContent = band.name;
-  $('bandRange').textContent = `κ ∈ [${band.min===-Infinity?'−∞':band.min}, ${band.max===Infinity?'∞':band.max})`;
+  $('bandRange').textContent = `κ ∈ [${band.min === -Infinity ? '−∞' : band.min}, ${band.max === Infinity ? '∞' : band.max})`;
   const warn = $('bandWarn');
-  if(band.warn){ warn.style.display='block'; warn.textContent='⚠ collapse zone · consider return · 華 flower op'; }
-  else if(band.orphan){ warn.style.display='block'; warn.textContent='♡ orphan zone · TIME layer · where experience lives'; warn.style.color='var(--sage)'; }
-  else warn.style.display='none';
+  if (band.warn) { warn.hidden = false; warn.style.color = ''; warn.textContent = '⚠ collapse zone · consider a return · the flower op'; }
+  else if (band.orphan) { warn.hidden = false; warn.style.color = 'var(--sage)'; warn.textContent = '♡ heart zone · where feeling is named'; }
+  else warn.hidden = true;
   $('opKanji').textContent = op.kanji;
   $('opVerb').textContent = op.verb;
   $('opArrow').textContent = op.arrow;
   $('opProbe').textContent = op.probe;
-  if(text.trim()){
-    state.S[band.ring] = (state.S[band.ring]||0) + 1;
-    renderFingerprint();
-    idbPut('history', { ts: Date.now(), band:band.name, glyph:band.glyph, text:text.slice(0,140), kind:'classify' });
-  }
+  return band;
 }
-function renderFingerprint(){
-  $('fsRings').textContent = JSON.stringify(state.S);
-  $('fsSig').textContent = fk.stateSignature(state.S);
-  $('fsNum').textContent = fk.foldNumber(state.S).toLocaleString();
-  $('fsSum').textContent = fk.stateSum(state.S);
+async function keepLine() {
+  const text = $('fkText').value.trim();
+  if (!text) { $('fkStatus').textContent = 'type a line first'; return; }
+  const band = fk.classifyKappaBand(text);
+  S = keep(S, band.ring);
+  classified += 1;
+  await idbPut('kv', S, 'S');
+  await idbPut('history', { ts: Date.now(), band: band.name, glyph: band.glyph, text: text.slice(0, 140), kind: 'classify' });
+  $('fkText').value = '';
+  preview('');
+  renderFingerprint();
+  $('fkStatus').textContent = `kept · ${band.glyph} ${band.name}`;
+  if (document.querySelector('.fk-tab.on').dataset.fv === 'history') renderHistory();
 }
-async function renderHistory(){
-  const items = (await idbAll('history')).filter(h=>h.kind==='classify').reverse().slice(0,50);
+function renderFingerprint() {
+  $('fsRings').textContent = JSON.stringify(S);
+  $('fsSig').textContent = fk.stateSignature(S);
+  $('fsNum').textContent = fk.foldNumber(S).toLocaleString();
+  $('fsSum').textContent = String(fk.stateSum(S));
+}
+async function renderHistory() {
+  const items = recent(await idbAll('history'), 50);
   const list = $('fkHistory');
-  if(items.length === 0){ list.innerHTML = '<div class="empty">no classifications yet</div>'; return; }
-  list.innerHTML = items.map(h => `<div class="history-item"><div class="ts">${new Date(h.ts).toLocaleString()}</div><div class="txt">${(h.text||'').replace(/[<>]/g,'')}</div><div class="b">${h.glyph||''} ${h.band}</div></div>`).join('');
+  if (items.length === 0) { list.innerHTML = '<div class="empty">no kept lines yet</div>'; return; }
+  list.innerHTML = items.map((h) => `<div class="history-item"><div class="ts">${esc(new Date(Number(h.ts) || 0).toLocaleString())}</div><div class="txt">${esc(h.text)}</div><div class="b">${esc(h.glyph)} ${esc(h.band)}</div></div>`).join('');
+}
+async function exportState() {
+  const r = snapshot({ now: new Date().toISOString(), currentTool: currentTool ? currentTool.name : '', S, history: await idbAll('history') });
+  if (!r.ok) { notice('Nothing could be exported: ' + r.why, true); return r; }
+  const url = URL.createObjectURL(new Blob([JSON.stringify(r.data, null, 2)], { type: 'application/json' }));
+  const a = document.createElement('a');
+  a.href = url; a.download = r.file; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  notice('Saved ' + r.file + ' to this device.');
+  return { ok: true, file: r.file, entries: r.data.history.length };
 }
 
-// ============ TAB SWITCHING ============
-document.querySelectorAll('.fk-tab').forEach(t => t.addEventListener('click', () => {
-  document.querySelectorAll('.fk-tab').forEach(x=>x.classList.remove('on'));
-  document.querySelectorAll('.fk-view').forEach(x=>x.classList.remove('on'));
-  t.classList.add('on');
+document.querySelectorAll('.fk-tab').forEach((t) => t.addEventListener('click', () => {
+  document.querySelectorAll('.fk-tab').forEach((x) => { x.classList.remove('on'); x.setAttribute('aria-selected', 'false'); });
+  document.querySelectorAll('.fk-view').forEach((x) => x.classList.remove('on'));
+  t.classList.add('on'); t.setAttribute('aria-selected', 'true');
   document.querySelector(`.fk-view[data-view="${t.dataset.fv}"]`).classList.add('on');
-  if(t.dataset.fv === 'history') renderHistory();
+  if (t.dataset.fv === 'history') renderHistory();
 }));
-
-// ============ INPUT HANDLERS ============
 let fkDebounce;
-$('fkText').addEventListener('input', (e) => { clearTimeout(fkDebounce); fkDebounce = setTimeout(() => updateFoldkit(e.target.value), 250); });
+$('fkText').addEventListener('input', (e) => { $('fkStatus').textContent = ''; clearTimeout(fkDebounce); fkDebounce = setTimeout(() => preview(e.target.value), 150); });
+$('fkText').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); keepLine(); } });
+$('fkKeep').addEventListener('click', keepLine);
+$('fsReset').addEventListener('click', async () => { S = keep([], -1); await idbPut('kv', S, 'S'); renderFingerprint(); notice('The tally is back to zero.'); });
+$('clearHistory').addEventListener('click', async () => { await idbClear('history'); classified = 0; renderHistory(); notice('History cleared on this device.'); });
+$('exportState').addEventListener('click', exportState);
 $('filterInput').addEventListener('input', (e) => { filterQuery = e.target.value; renderTools(); });
-$('fsReset').addEventListener('click', () => { state.S = [0,0,0,0,0,0,0]; renderFingerprint(); });
-$('clearHistory').addEventListener('click', async () => { await idbClear('history'); renderHistory(); });
 
-// ============ SIDEBAR TOGGLES ============
-async function toggleLeft(){ state.leftOpen = !state.leftOpen; body.classList.toggle('left-collapsed', !state.leftOpen); await idbPut('kv', state.leftOpen, 'leftOpen'); }
-async function toggleRight(){ state.rightOpen = !state.rightOpen; body.classList.toggle('right-collapsed', !state.rightOpen); await idbPut('kv', state.rightOpen, 'rightOpen'); }
+// ============ THE TWO SIDE COLUMNS (collapse on a wide screen, drawers on a phone) ============
+function setExpanded() {
+  const l = mobile.matches ? body.classList.contains('show-left') : layout.leftOpen;
+  const r = mobile.matches ? body.classList.contains('show-right') : layout.rightOpen;
+  $('toggleLeft').setAttribute('aria-expanded', String(l));
+  $('toggleRight').setAttribute('aria-expanded', String(r));
+}
+function closeDrawers() { body.classList.remove('show-left', 'show-right'); setExpanded(); }
+async function toggleLeft() {
+  if (mobile.matches) { body.classList.remove('show-right'); body.classList.toggle('show-left'); setExpanded(); return; }
+  layout.leftOpen = !layout.leftOpen; body.classList.toggle('left-collapsed', !layout.leftOpen); setExpanded(); await idbPut('kv', layout.leftOpen, 'leftOpen');
+}
+async function toggleRight() {
+  if (mobile.matches) { body.classList.remove('show-left'); body.classList.toggle('show-right'); setExpanded(); return; }
+  layout.rightOpen = !layout.rightOpen; body.classList.toggle('right-collapsed', !layout.rightOpen); setExpanded(); await idbPut('kv', layout.rightOpen, 'rightOpen');
+}
 $('toggleLeft').addEventListener('click', toggleLeft);
 $('toggleRight').addEventListener('click', toggleRight);
+$('scrim').addEventListener('click', closeDrawers);
+mobile.addEventListener('change', closeDrawers);
 
-// ============ SEARCH MODAL ============
+// ============ SEARCH ============
 const modal = $('searchModal'), sInput = $('searchInput'), sResults = $('searchResults');
 let sIdx = 0, sMatches = [];
-function openSearch(){ modal.classList.add('on'); sInput.value=''; renderSearch(''); setTimeout(()=>sInput.focus(),50); }
-function closeSearch(){ modal.classList.remove('on'); }
-function renderSearch(q){
-  q = q.trim().toLowerCase();
-  sMatches = ESTATE.filter(t => !q || t.name.toLowerCase().includes(q) || t.desc.toLowerCase().includes(q) || t.category.toLowerCase().includes(q));
+function openSearch() { modal.classList.add('on'); sInput.value = ''; renderSearch(''); setTimeout(() => sInput.focus(), 50); }
+function closeSearch() { modal.classList.remove('on'); }
+function renderSearch(q) {
+  sMatches = visible(TOOLS, q);
   sIdx = 0;
-  sResults.innerHTML = sMatches.map((t,i) => `<div class="r${i===0?' on':''}" data-i="${i}"><div><span class="c">${t.category}</span><span class="n">${t.name}${t.private?' <span class="tool-private">●</span>':''}</span></div><div class="d">${t.desc}</div></div>`).join('') || '<div class="tool-empty" style="padding:20px">no matches</div>';
-  sResults.querySelectorAll('.r').forEach(el => {
-    el.addEventListener('click', () => { openTool(sMatches[+el.dataset.i]); closeSearch(); });
-    el.addEventListener('mouseover', () => { sResults.querySelectorAll('.r').forEach(x=>x.classList.remove('on')); el.classList.add('on'); sIdx = +el.dataset.i; });
+  sResults.innerHTML = sMatches.map((t, i) => `<div class="r${i === 0 ? ' on' : ''}" role="option" aria-selected="${i === 0}" data-i="${i}"><div><span class="c">${esc(t.category)}</span><span class="n">${esc(t.name)}</span></div><div class="d">${esc(t.desc)}</div></div>`).join('') || '<div class="tool-empty" style="padding:20px">no matches</div>';
+  sResults.querySelectorAll('.r').forEach((el) => {
+    el.addEventListener('click', () => { const t = sMatches[+el.dataset.i]; closeSearch(); if (t) openTool(t.url); });
+    el.addEventListener('mouseover', () => { sIdx = +el.dataset.i; updateSelected(); });
   });
+}
+function updateSelected() {
+  sResults.querySelectorAll('.r').forEach((el, i) => { el.classList.toggle('on', i === sIdx); el.setAttribute('aria-selected', String(i === sIdx)); });
+  const on = sResults.querySelector('.r.on'); if (on) on.scrollIntoView({ block: 'nearest' });
 }
 sInput.addEventListener('input', (e) => renderSearch(e.target.value));
 sInput.addEventListener('keydown', (e) => {
-  if(e.key==='ArrowDown'){e.preventDefault();sIdx=Math.min(sIdx+1,sMatches.length-1);updateSelected();}
-  else if(e.key==='ArrowUp'){e.preventDefault();sIdx=Math.max(sIdx-1,0);updateSelected();}
-  else if(e.key==='Enter'){e.preventDefault();if(sMatches[sIdx]){openTool(sMatches[sIdx]);closeSearch();}}
-  else if(e.key==='Escape'){closeSearch();}
+  if (e.key === 'ArrowDown') { e.preventDefault(); sIdx = Math.min(sIdx + 1, sMatches.length - 1); updateSelected(); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); sIdx = Math.max(sIdx - 1, 0); updateSelected(); }
+  else if (e.key === 'Enter') { e.preventDefault(); const t = sMatches[sIdx]; closeSearch(); if (t) openTool(t.url); }
+  else if (e.key === 'Escape') { closeSearch(); }
 });
-function updateSelected(){ sResults.querySelectorAll('.r').forEach((el,i)=>el.classList.toggle('on', i===sIdx)); const on = sResults.querySelector('.r.on'); if(on) on.scrollIntoView({block:'nearest'}); }
-modal.addEventListener('click', (e) => { if(e.target === modal) closeSearch(); });
+modal.addEventListener('click', (e) => { if (e.target === modal) closeSearch(); });
 
 // ============ KEYBOARD ============
 document.addEventListener('keydown', (e) => {
   const mod = e.ctrlKey || e.metaKey;
-  if(mod && e.key === 'k'){ e.preventDefault(); openSearch(); return; }
-  if(mod && e.key === 'b'){ e.preventDefault(); toggleLeft(); return; }
-  if(mod && /^[1-9]$/.test(e.key)){
-    e.preventDefault();
-    const n = parseInt(e.key,10);
-    const q = filterQuery.trim().toLowerCase();
-    const visible = ESTATE.filter(t => !q || t.name.toLowerCase().includes(q) || t.desc.toLowerCase().includes(q));
-    const ordered = CATEGORIES.flatMap(c => visible.filter(t => t.category === c));
-    if(ordered[n-1]) openTool(ordered[n-1]);
+  if (mod && e.key.toLowerCase() === 'k') { e.preventDefault(); openSearch(); return; }
+  if (mod && e.key.toLowerCase() === 'b') { e.preventDefault(); toggleLeft(); return; }
+  if (mod && /^[1-9]$/.test(e.key)) {
+    const t = quickPick(TOOLS, filterQuery, Number(e.key));
+    if (t) { e.preventDefault(); openTool(t.url); }
+    return;
   }
+  if (e.key === 'Escape' && modal.classList.contains('on')) closeSearch();
 });
 
-// ============ PWA INSTALL ============
+// ============ THE TRACE (the kernels, run on the inputs shown) ============
+function renderTrace() {
+  const vis = visible(TOOLS, SAMPLE_QUERY);
+  const pick = quickPick(TOOLS, SAMPLE_QUERY, 1);
+  const listed = pick ? toolByUrl(TOOLS, pick.url) : null;
+  const refused = toolByUrl(TOOLS, UNLISTED);
+  const band = fk.classifyKappaBand(SAMPLE_LINE);
+  const op = fk.pickOpForBand(band.name);
+  const after = keep([], band.ring);
+  const row = (k, v) => `<tr><td>${k}</td><td>${v}</td></tr>`;
+  $('traceRows').innerHTML = [
+    row(`The filter box holds <code>${esc(SAMPLE_QUERY)}</code> → <code>visible()</code>`, esc(vis.map((t) => t.name).join(' · ')) || '<span class="no">no tools</span>'),
+    row(`<kbd>Ctrl</kbd><kbd>1</kbd> with that filter → <code>quickPick()</code>`, pick ? esc(pick.name) : '<span class="no">nothing</span>'),
+    row(`The frame is asked for that address → <code>toolByUrl()</code>`, listed ? `<span class="ok">on the list: it loads</span> <code>${esc(listed.url)}</code>` : '<span class="no">refused</span>'),
+    row(`The frame is asked for <code>${esc(UNLISTED)}</code> → <code>toolByUrl()</code>`, refused ? '<span class="no">loaded (this would be a fault)</span>' : '<span class="ok">refused: not on the list</span>'),
+    row(`The side panel is given “${esc(SAMPLE_LINE)}” → <code>classifyKappaBand()</code>`, `${esc(band.glyph)} ${esc(band.name)}`),
+    row(`That band → <code>pickOpForBand()</code>`, `${esc(op.kanji)} ${esc(op.verb)}: “${esc(op.probe)}”`),
+    row(`<kbd>Enter</kbd> keeps it → <code>keep()</code>, <code>stateSignature()</code>, <code>foldNumber()</code>`, `<code>${esc(JSON.stringify(after))}</code> · ${esc(fk.stateSignature(after))} · F = ${esc(fk.foldNumber(after))}`),
+  ].join('');
+}
+
+// ============ THE RECEIPT (every gate number on this page comes from here) ============
+let R = null;
+const at = (obj, path) => path.split('.').reduce((o, k) => (o && typeof o === 'object' ? o[k] : undefined), obj);
+async function loadReceipt() {
+  try { const r = await fetch('receipts/gate.json', { cache: 'no-cache' }); R = r.ok ? await r.json() : null; } catch { R = null; }
+  renderReceipt();
+}
+function renderReceipt() {
+  document.querySelectorAll('[data-r]').forEach((el) => { const v = R ? at(R, el.dataset.r) : undefined; el.textContent = v === undefined || v === null ? '—' : String(v); });
+  if (!R) {
+    $('heroFacts').textContent = TOOLS.length + ' tools listed · the gate receipt could not be loaded';
+    $('bpSummary').textContent = 'The gate receipt could not be loaded, so no gate number is shown.';
+    return;
+  }
+  const t = R.totals;
+  $('heroFacts').textContent = `${TOOLS.length} tools listed · ${R.suite.pass} tests pass · ${t.killed} of ${t.mutants} mutants caught · ${t.fuzzThrows} of ${t.fuzzed} fuzzed functions throw`;
+  $('bpSummary').textContent = `Receipt: ${R.clean ? 'clean' : 'NOT CLEAN'} · ${R.suite.pass} of ${R.suite.tests} tests pass in ${R.suite.files} files · witness ${R.witness.tag || ''} (${String(R.witness.commit).slice(0, 7)}) · ${t.killed} of ${t.mutants} mutants caught, ${t.survived} survived, ${t.baselined} proven equivalent`;
+  $('bpKernels').innerHTML = R.kernels.map((k) => `<div class="card"><h4>${esc(k.file)}</h4><p>${esc(k.what)}.</p><div class="gate">${esc(k.tests)} tests in ${esc(k.test)} · witness: ${esc(k.killed)} of ${esc(k.mutants)} mutants caught${k.baselined.length ? `, ${esc(k.baselined.length)} proven equivalent` : ''}${k.survived.length ? `, <span class="warn">${esc(k.survived.length)} survived</span>` : ''} · ${k.clean ? 'clean' : '<span class="warn">not clean</span>'}</div></div>`).join('');
+  const reasons = R.kernels.flatMap((k) => k.baselined.map((b) => `${k.file} line ${b.line} (${b.mutation}): ${b.reason}`));
+  $('bpBaseline').textContent = reasons.length ? reasons.join(' ') : 'Empty: nothing is baselined.';
+}
+
+// ============ THE COST CASE (the kernel, the sourced basis, the reader's inputs) ============
+let BASIS = null;
+const gbp = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP', maximumFractionDigits: 0 });
+const hrs = new Intl.NumberFormat('en-GB', { maximumFractionDigits: 0 });
+async function loadBasis() {
+  try { const r = await fetch('data/basis.json', { cache: 'no-cache' }); BASIS = r.ok ? await r.json() : null; } catch { BASIS = null; }
+  renderSources();
+  renderCase();
+}
+function renderSources() {
+  const s = BASIS ? sourcesOf(BASIS) : [];
+  $('caseSources').innerHTML = s.map((x) => `<li>${esc(String(x.what || x.key).split(' — ')[0])}: <a href="${esc(x.source)}" rel="noopener">${esc(x.source)}</a></li>`).join('');
+}
+function renderCase() {
+  const out = $('caseOut');
+  if (!BASIS) { out.innerHTML = '<p class="warn">The sourced figures could not be loaded, so no amount is shown.</p>'; return; }
+  const r = shellCase(BASIS, fromForm({ people: $('cPeople').value, minutesPerWeek: $('cMinutes').value, percent: $('cShare').value, years: $('cYears').value }));
+  if (!r.ok) { out.innerHTML = `<p class="warn">Check the boxes: ${esc(r.why)}.</p>`; return; }
+  const n = r.inputs.years;
+  const stat = (l, v, big) => `<div class="stat${big ? ' big' : ''}"><div class="l">${l}</div><div class="v">${v}</div></div>`;
+  out.innerHTML = [
+    stat('Hours a year spent getting to the tools', esc(hrs.format(r.hoursPerYear))),
+    stat('What that time costs a year, today', esc(gbp.format(r.perYear.today))),
+    stat('Hours a year given back', esc(hrs.format(r.hoursBack))),
+    stat('Saving a year', esc(gbp.format(r.savingPerYear)), true),
+    stat(`Over ${esc(n)} year${n === 1 ? '' : 's'}, today`, esc(gbp.format(r.over.today))),
+    stat(`Over ${esc(n)} year${n === 1 ? '' : 's'}, with the shell`, esc(gbp.format(r.over.withShell))),
+    stat(`Saving over ${esc(n)} year${n === 1 ? '' : 's'}`, esc(gbp.format(r.savingOver)), true),
+  ].join('');
+}
+$('cPeople').value = String(DEFAULTS.people);
+$('cMinutes').value = String(DEFAULTS.minutesPerWeek);
+$('cShare').value = String(Math.round(DEFAULTS.share * 100));
+$('cYears').value = String(DEFAULTS.years);
+['cPeople', 'cMinutes', 'cShare', 'cYears'].forEach((id) => $(id).addEventListener('input', renderCase));
+
+// ============ AUTOPILOT HANDLERS (fall-autopilot-kit manifest: suggest_action, flag_issue, export_state) ============
+window._app = {
+  get currentTool() { return currentTool ? currentTool.name : ''; },
+  get classified() { return classified; },
+  get tools() { return TOOLS.map((t) => t.name); },
+  suggest_action() { const r = suggestNext({ currentTool: currentTool ? currentTool.name : '', classified }); if (r.ok) notice(r.say); return r; },
+  flag_issue(params) { const r = flagText(params); if (r.ok) notice('Autopilot flags: ' + r.text, true); return r; },
+  export_state() { return exportState(); },
+};
+
+// ============ INSTALL + OFFLINE ============
 let deferredPrompt;
-window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; $('installBtn').style.display = 'inline-block'; });
+window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; $('installBtn').hidden = false; });
 $('installBtn').addEventListener('click', async () => {
-  if(!deferredPrompt) return;
+  if (!deferredPrompt) return;
   deferredPrompt.prompt();
   const { outcome } = await deferredPrompt.userChoice;
-  if(outcome === 'accepted'){ $('installBtn').style.display='none'; const h=$('installedHint'); h.classList.add('on'); setTimeout(()=>h.classList.remove('on'), 4000); }
+  if (outcome === 'accepted') { $('installBtn').hidden = true; notice('◈ installed: FallShell now opens as an app.'); }
   deferredPrompt = null;
 });
-if(window.matchMedia('(display-mode: standalone)').matches) $('installBtn').style.display='none';
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 
-// ============ SW ============
-if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(()=>{}); }
+// ============ COUNTS READ FROM THE KERNELS, and the top bar's height for the phone drawers ============
+const KCOUNT = { ops: Object.keys(fk.OPS).length, bands: fk.KAPPA_BANDS.length, tools: TOOLS.length };
+document.querySelectorAll('[data-k]').forEach((el) => { el.textContent = String(KCOUNT[el.dataset.k] ?? '—'); });
+const sizeTopbar = () => document.documentElement.style.setProperty('--tb', document.querySelector('.topbar').offsetHeight + 'px');
+sizeTopbar();
+window.addEventListener('resize', sizeTopbar);
 
-// ============ INIT ============
+// ============ START ============
 (async () => {
   await idbOpen();
-  const savedLeft = await idbGet('kv', 'leftOpen');
-  const savedRight = await idbGet('kv', 'rightOpen');
-  if(savedLeft === false){ state.leftOpen = false; body.classList.add('left-collapsed'); }
-  if(savedRight === false){ state.rightOpen = false; body.classList.add('right-collapsed'); }
+  if (!mobile.matches) {
+    if (await idbGet('kv', 'leftOpen') === false) { layout.leftOpen = false; body.classList.add('left-collapsed'); }
+    if (await idbGet('kv', 'rightOpen') === false) { layout.rightOpen = false; body.classList.add('right-collapsed'); }
+  }
+  setExpanded();
+  S = keep(await idbGet('kv', 'S'), -1);
+  classified = recent(await idbAll('history'), 1000000).length;
   renderTools();
   renderWelcome();
-  updateFoldkit('');
+  preview('');
   renderFingerprint();
+  renderTrace();
+  const last = toolByUrl(TOOLS, await idbGet('kv', 'lastTool'));
+  if (last) { $('resumeName').textContent = last.name; $('resume').hidden = false; $('resumeBtn').addEventListener('click', () => openTool(last.url)); }
+  const hash = decodeURIComponent(location.hash.slice(1));
+  if (SECTIONS.includes(hash)) showHome(hash);
+  window.__fsReady = true;
+  $('bootFail').hidden = true;
+  loadReceipt();
+  loadBasis();
 })();
 </script>
 
-
-<!-- ═══════════════════════ AUTOPILOT · fall-autopilot-kit ═══════════════════════ -->
+<!-- ═══════════════════════ AUTOPILOT · fall-autopilot-kit (off until switched on; runs a local model in the browser) ═══════════════════════ -->
 <script type="module">
   try {
     const { installAutopilot } = await import('https://sjgant80-hub.github.io/fall-autopilot-kit/src/autopilot.js');
     const manifestRes = await fetch('https://sjgant80-hub.github.io/fall-autopilot-kit/manifests/fallshell.json');
     const manifest = await manifestRes.json();
-    manifest.actions = manifest.actions.map(a => ({ ...a, run: async (params) => {
-      const fn = window._app?.[a.id];
+    manifest.actions = manifest.actions.map((a) => ({ ...a, run: async (params) => {
+      const fn = window._app && window._app[a.id];
       if (typeof fn === 'function') return fn(params);
-      alert('Autopilot proposes: ' + a.name + ' · params: ' + JSON.stringify(params) + '\n\nThis tool has not yet implemented the ' + a.id + ' handler. Proposal logged to audit.');
-      return { stub: true, action: a.id, params };
-    }}));
+      return { ok: false, why: 'this page has no handler for ' + a.id };
+    } }));
     manifest.state = () => ({ ...(window._app || {}), now: new Date().toISOString() });
     installAutopilot(manifest);
   } catch (e) { console.warn('[autopilot] init failed:', e); }
 </script>
 
-<script src="https://sjgant80-hub.github.io/fall-kit/shim.js" defer></script>
 <script src="https://sjgant80-hub.github.io/fall-kit/shim.js" defer></script>
 </body>
 </html>

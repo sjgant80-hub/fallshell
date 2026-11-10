@@ -1,21 +1,31 @@
-# fallshell
+# FallShell
 
-> fallshell is a sovereign, MIT-licensed tool in the AI-Native Solutions estate. Listed on FallMarket. Ed25519-signed. Runs on your infrastructure.
+> FallShell is one installable web page that opens a list of browser tools inside itself: one search box, one set of shortcuts, one window, and a small reflection panel. Static files only: no account, no server, no tracking. MIT, supplied by AI Native Solutions.
 
 ## Canonical URL
 
 https://sjgant80-hub.github.io/fallshell/
 
-## What it is
+## What is on the page
 
-A sovereign tool that ships as source, runs offline, and outlasts the vendor. Part of a 1330+ listing catalog under @ai-native-solutions/*.
+- What it is, and Start here: numbered steps for a first visit.
+- How it works: diagrams of opening a tool, the side panel, and the CI gate, plus a trace the page runs on its own kernels as it loads.
+- Blueprint: each file and kernel, what it does, and its test and mutation-gate status read from receipts/gate.json.
+- Adoption and For business: roles, a cost case computed from sourced ONS figures and the reader's own inputs, security and data protection, roll-out, ownership and exit, risks, the case for the board.
+- Questions buyers asked, and the white paper.
 
-## Owner and steward
+## Proof
 
-- Organization: AI-Native Solutions
-- Website: https://ai-nativesolutions.com
-- Marketplace: https://sjgant80-hub.github.io/fallmarket/
-- Registry entry: https://sjgant80-hub.github.io/fallmarket/listing.html?id=fallshell
+- Gate receipt (re-derived by GitHub's runner on every push): https://sjgant80-hub.github.io/fallshell/receipts/gate.json
+- CI runs: https://github.com/sjgant80-hub/fallshell/actions
+
+## Supplier
+
+AI Native Solutions, https://www.ai-nativesolutions.com (contact through the site). Support, SLA, warranty and liability are agreed per deployment.
+
+## Credits
+
+Powered by the Konomi architecture, created by Thomas Frumkin.
 
 ## License
 

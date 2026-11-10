@@ -1,0 +1,204 @@
+{
+  "about": "Re-derived by tools/receipt.mjs on every push, on GitHub's runner; CI fails if this file differs from what it derives. The page reads every gate number it shows from here.",
+  "witness": {
+    "repo": "sjgant80-hub/witness",
+    "tag": "v0.6",
+    "commit": "f04fe3047e3d49b98c67713befd5b77182afa0d4"
+  },
+  "suite": {
+    "files": 5,
+    "tests": 48,
+    "pass": 48,
+    "fail": 0
+  },
+  "kernels": [
+    {
+      "file": "src/shell.mjs",
+      "what": "the tool list, the one order every control shares, the frame guard, the side panel tally and history, the autopilot handlers",
+      "sha256": "4505999ee9df8092642c72df2a71fb045e99d0bbfad13d9d064a7a2f596dc397",
+      "test": "test/shell.test.mjs",
+      "tests": 13,
+      "mutants": 50,
+      "killed": 50,
+      "survived": [],
+      "baselined": [],
+      "refusedExemptions": 0,
+      "capped": false,
+      "noMutants": false,
+      "baselineFailed": false,
+      "clean": true
+    },
+    {
+      "file": "foldkit.js",
+      "what": "the side panel: bands, ops, questions, the fingerprint (vendored unchanged from its canonical source)",
+      "sha256": "adb4ce49cad8fa15538c4516c417487037045f808252ce66ae231a6fb9f624ae",
+      "test": "test/foldkit.test.mjs",
+      "tests": 11,
+      "mutants": 34,
+      "killed": 33,
+      "survived": [],
+      "baselined": [
+        {
+          "line": 40,
+          "mutation": "< → <=",
+          "snippet": "for (let i = 0; i < SPINE.length; i++) {",
+          "reason": "Equivalent mutant in unfoldState, proven by reading: with i <= SPINE.length the loop runs once more with i = 7, where SPINE[7] is undefined, so n % SPINE[7] is NaN, NaN === 0 is false, the while body never runs and nothing is written or returned differently, for every input. No test can tell the two apart. foldkit.js is vendored byte for byte from sjgant80-hub/foldkit (its header forbids editing a copy), so the loop cannot be rewritten here; the fix belongs in the canonical file."
+        }
+      ],
+      "refusedExemptions": 0,
+      "capped": false,
+      "noMutants": false,
+      "baselineFailed": false,
+      "clean": true
+    },
+    {
+      "file": "src/shellcase.mjs",
+      "what": "the For-business cost case, from the sourced basis and the inputs the reader types",
+      "sha256": "9bb840aee822d5882d545196a74952fc890e1e20ae5f7423f37cc93ed9658c07",
+      "test": "test/shellcase.test.mjs",
+      "tests": 9,
+      "mutants": 25,
+      "killed": 25,
+      "survived": [],
+      "baselined": [],
+      "refusedExemptions": 0,
+      "capped": false,
+      "noMutants": false,
+      "baselineFailed": false,
+      "clean": true
+    },
+    {
+      "file": "src/framing.mjs",
+      "what": "the judgement in the CI tool check: will a listed tool page let the shell show it in a frame",
+      "sha256": "f1a1c952239e9deacca544dfc4bd1c51317f75ca682e5b86b218da25b2dd9604",
+      "test": "test/framing.test.mjs",
+      "tests": 7,
+      "mutants": 24,
+      "killed": 24,
+      "survived": [],
+      "baselined": [],
+      "refusedExemptions": 0,
+      "capped": false,
+      "noMutants": false,
+      "baselineFailed": false,
+      "clean": true
+    }
+  ],
+  "fuzz": [
+    {
+      "target": "src/shell.mjs:matches",
+      "inputs": 20,
+      "throwsOn": []
+    },
+    {
+      "target": "src/shell.mjs:categoriesOf",
+      "inputs": 20,
+      "throwsOn": []
+    },
+    {
+      "target": "src/shell.mjs:visible",
+      "inputs": 20,
+      "throwsOn": []
+    },
+    {
+      "target": "src/shell.mjs:groups",
+      "inputs": 20,
+      "throwsOn": []
+    },
+    {
+      "target": "src/shell.mjs:quickPick",
+      "inputs": 20,
+      "throwsOn": []
+    },
+    {
+      "target": "src/shell.mjs:toolByUrl",
+      "inputs": 20,
+      "throwsOn": []
+    },
+    {
+      "target": "src/shell.mjs:keep",
+      "inputs": 20,
+      "throwsOn": []
+    },
+    {
+      "target": "src/shell.mjs:recent",
+      "inputs": 20,
+      "throwsOn": []
+    },
+    {
+      "target": "src/shell.mjs:escapeHtml",
+      "inputs": 20,
+      "throwsOn": []
+    },
+    {
+      "target": "src/shell.mjs:suggestNext",
+      "inputs": 20,
+      "throwsOn": []
+    },
+    {
+      "target": "src/shell.mjs:flagText",
+      "inputs": 20,
+      "throwsOn": []
+    },
+    {
+      "target": "src/shell.mjs:snapshot",
+      "inputs": 20,
+      "throwsOn": []
+    },
+    {
+      "target": "src/shellcase.mjs:shellCase",
+      "inputs": 20,
+      "throwsOn": []
+    },
+    {
+      "target": "src/shellcase.mjs:sourcesOf",
+      "inputs": 20,
+      "throwsOn": []
+    },
+    {
+      "target": "src/shellcase.mjs:over",
+      "inputs": 20,
+      "throwsOn": []
+    },
+    {
+      "target": "src/shellcase.mjs:fieldNumber",
+      "inputs": 20,
+      "throwsOn": []
+    },
+    {
+      "target": "src/shellcase.mjs:fromForm",
+      "inputs": 20,
+      "throwsOn": []
+    },
+    {
+      "target": "src/framing.mjs:originOf",
+      "inputs": 20,
+      "throwsOn": []
+    },
+    {
+      "target": "src/framing.mjs:frameAncestors",
+      "inputs": 20,
+      "throwsOn": []
+    },
+    {
+      "target": "src/framing.mjs:sourceAllows",
+      "inputs": 20,
+      "throwsOn": []
+    },
+    {
+      "target": "src/framing.mjs:framing",
+      "inputs": 20,
+      "throwsOn": []
+    }
+  ],
+  "totals": {
+    "kernels": 4,
+    "mutants": 133,
+    "killed": 132,
+    "baselined": 1,
+    "survived": 0,
+    "fuzzed": 21,
+    "fuzzThrows": 0
+  },
+  "clean": true
+}
